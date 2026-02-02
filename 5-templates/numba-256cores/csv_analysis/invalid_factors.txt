@@ -1,0 +1,90 @@
+================================================================================
+因子有效性检查报告
+================================================================================
+
+【最后40行数据有效性】
+
+1. 完全有效因子 (0% NaN): 392列
+   - rsi_6_5m
+   - rsi_6_overbought_5m
+   - rsi_6_oversold_5m
+   - rsi_12_5m
+   - rsi_12_overbought_5m
+   - rsi_12_oversold_5m
+   - rsi_14_5m
+   - rsi_14_overbought_5m
+   - rsi_14_oversold_5m
+   - rsi_21_5m
+   ... (共392列)
+
+2. 部分有效因子 (1-50% NaN): 0列
+
+3. 大部分无效因子 (>50% NaN): 196列
+   - rsi_6_1m: 100.0% NaN
+   - rsi_6_overbought_1m: 100.0% NaN
+   - rsi_6_oversold_1m: 100.0% NaN
+   - rsi_12_1m: 100.0% NaN
+   - rsi_12_overbought_1m: 100.0% NaN
+   - rsi_12_oversold_1m: 100.0% NaN
+   - rsi_14_1m: 100.0% NaN
+   - rsi_14_overbought_1m: 100.0% NaN
+   - rsi_14_oversold_1m: 100.0% NaN
+   - rsi_21_1m: 100.0% NaN
+   - rsi_21_overbought_1m: 100.0% NaN
+   - rsi_21_oversold_1m: 100.0% NaN
+   - rsi_24_1m: 100.0% NaN
+   - rsi_24_overbought_1m: 100.0% NaN
+   - rsi_24_oversold_1m: 100.0% NaN
+   - rsi_28_1m: 100.0% NaN
+   - rsi_28_overbought_1m: 100.0% NaN
+   - rsi_28_oversold_1m: 100.0% NaN
+   - rsi_35_1m: 100.0% NaN
+   - rsi_35_overbought_1m: 100.0% NaN
+   ... (共196列)
+
+【可能的问题因子】
+
+1. RSI因子问题 (21/63列有问题)
+   - rsi_6_1m: 40/40 NaN
+   - rsi_6_overbought_1m: 40/40 NaN
+   - rsi_6_oversold_1m: 40/40 NaN
+   - rsi_12_1m: 40/40 NaN
+   - rsi_12_overbought_1m: 40/40 NaN
+   - rsi_12_oversold_1m: 40/40 NaN
+   - rsi_14_1m: 40/40 NaN
+   - rsi_14_overbought_1m: 40/40 NaN
+   - rsi_14_oversold_1m: 40/40 NaN
+   - rsi_21_1m: 40/40 NaN
+
+2. EMA/SMA因子问题 (28/84列有问题)
+   - ema_5_1m: 40/40 NaN
+   - ema_10_1m: 40/40 NaN
+   - ema_20_1m: 40/40 NaN
+   - ema_30_1m: 40/40 NaN
+   - ema_50_1m: 40/40 NaN
+   - ema_60_1m: 40/40 NaN
+   - ema_120_1m: 40/40 NaN
+   - ema_200_1m: 40/40 NaN
+   - sma_5_1m: 40/40 NaN
+   - sma_10_1m: 40/40 NaN
+
+3. 1分钟周期高NaN因子 (196列)
+   - rsi_6_1m: 40/40 NaN
+   - rsi_6_overbought_1m: 40/40 NaN
+   - rsi_6_oversold_1m: 40/40 NaN
+   - rsi_12_1m: 40/40 NaN
+   - rsi_12_overbought_1m: 40/40 NaN
+   - rsi_12_oversold_1m: 40/40 NaN
+   - rsi_14_1m: 40/40 NaN
+   - rsi_14_overbought_1m: 40/40 NaN
+   - rsi_14_oversold_1m: 40/40 NaN
+   - rsi_21_1m: 40/40 NaN
+   - rsi_21_overbought_1m: 40/40 NaN
+   - rsi_21_oversold_1m: 40/40 NaN
+   - rsi_24_1m: 40/40 NaN
+   - rsi_24_overbought_1m: 40/40 NaN
+   - rsi_24_oversold_1m: 40/40 NaN
+   ... (共196列)
+
+================================================================================
+检查完成

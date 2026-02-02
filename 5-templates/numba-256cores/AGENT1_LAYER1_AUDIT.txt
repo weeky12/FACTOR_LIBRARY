@@ -1,0 +1,275 @@
+==========================================================================================
+LAYER1 BASE FACTORS CONFIGURATION AUDIT REPORT
+==========================================================================================
+
+Audit Date: 2026-01-31
+Config File: C:\Users\Administrator\.claude\skills\cta-quant\5-templates\numba-256cores\factor_config.json
+
+==========================================================================================
+FACTOR DETAIL LIST
+==========================================================================================
+
+ADOSC:
+  Type: Config-based factor
+  Number of configs: 1
+    Config 1: {'fastperiod': 3, 'slowperiod': 10}
+  Outputs per config: 1
+  Calculation: 1 configs x 1 outputs/config = 1 columns
+  Output columns: adosc_{fastperiod}_{slowperiod}
+
+ADX:
+  Type: Period-based factor
+  Periods: [14]
+  Outputs per period: 1
+  Calculation: 1 periods x 1 outputs/period = 1 columns
+  Output columns: adx_{period}
+
+AROON:
+  Type: Period-based factor
+  Periods: [25]
+  Outputs per period: 3
+  Calculation: 1 periods x 3 outputs/period = 3 columns
+  Output columns: aroon_up_{period}, aroon_down_{period}, aroon_osc_{period}
+
+ATR:
+  Type: Period-based factor
+  Periods: [14, 28]
+  Outputs per period: 1
+  Calculation: 2 periods x 1 outputs/period = 2 columns
+  Output columns: atr_{period}
+
+BBANDS:
+  Type: Config-based factor
+  Number of configs: 1
+    Config 1: {'period': 20, 'nbdevup': 2, 'nbdevdn': 2}
+  Outputs per config: 5
+  Calculation: 1 configs x 5 outputs/config = 5 columns
+  Output columns: bband_upper_{period}, bband_middle_{period}, bband_lower_{period}, bband_width_{period}, bband_pctb_{period}
+
+CCI:
+  Type: Period-based factor
+  Periods: [14, 20]
+  Outputs per period: 1
+  Calculation: 2 periods x 1 outputs/period = 2 columns
+  Output columns: cci_{period}
+
+EMA:
+  Type: Period-based factor
+  Periods: [5, 10, 20, 60, 120]
+  Outputs per period: 1
+  Calculation: 5 periods x 1 outputs/period = 5 columns
+  Output columns: ema_{period}
+
+KDJ:
+  Type: Config-based factor
+  Number of configs: 1
+    Config 1: {'fastk_period': 9, 'slowk_period': 3, 'slowd_period': 3}
+  Outputs per config: 3
+  Calculation: 1 configs x 3 outputs/config = 3 columns
+  Output columns: kdj_k_{fastk_period}, kdj_d_{fastk_period}, kdj_j_{fastk_period}
+
+MACD:
+  Type: Config-based factor
+  Number of configs: 1
+    Config 1: {'fast': 12, 'slow': 26, 'signal': 9}
+  Outputs per config: 3
+  Calculation: 1 configs x 3 outputs/config = 3 columns
+  Output columns: macd_{fast}_{slow}_{signal}, macd_signal_{fast}_{slow}_{signal}, macd_hist_{fast}_{slow}_{signal}
+
+MFI:
+  Type: Period-based factor
+  Periods: [14]
+  Outputs per period: 1
+  Calculation: 1 periods x 1 outputs/period = 1 columns
+  Output columns: mfi_{period}
+
+MINUS_DI:
+  Type: Period-based factor
+  Periods: [14]
+  Outputs per period: 1
+  Calculation: 1 periods x 1 outputs/period = 1 columns
+  Output columns: minus_di_{period}
+
+MOM:
+  Type: Period-based factor
+  Periods: [10]
+  Outputs per period: 1
+  Calculation: 1 periods x 1 outputs/period = 1 columns
+  Output columns: mom_{period}
+
+OBV:
+  Type: Static factor (no parameters)
+  Calculation: 1 column
+  Output columns: obv
+
+PLUS_DI:
+  Type: Period-based factor
+  Periods: [14]
+  Outputs per period: 1
+  Calculation: 1 periods x 1 outputs/period = 1 columns
+  Output columns: plus_di_{period}
+
+ROC:
+  Type: Period-based factor
+  Periods: [12]
+  Outputs per period: 1
+  Calculation: 1 periods x 1 outputs/period = 1 columns
+  Output columns: roc_{period}
+
+RSI:
+  Type: Period-based factor
+  Periods: [6, 12, 14, 21, 28]
+  Outputs per period: 3
+  Calculation: 5 periods x 3 outputs/period = 15 columns
+  Output columns: rsi_{period}, rsi_{period}_overbought, rsi_{period}_oversold
+
+SAR:
+  Type: Config-based factor
+  Number of configs: 1
+    Config 1: {'acceleration': 0.02, 'maximum': 0.2}
+  Outputs per config: 1
+  Calculation: 1 configs x 1 outputs/config = 1 columns
+  Output columns: sar_{acceleration}_{maximum}
+
+SMA:
+  Type: Period-based factor
+  Periods: [5, 10, 20, 60, 120]
+  Outputs per period: 1
+  Calculation: 5 periods x 1 outputs/period = 5 columns
+  Output columns: sma_{period}
+
+STOCH:
+  Type: Config-based factor
+  Number of configs: 1
+    Config 1: {'fastk_period': 9, 'slowk_period': 3, 'slowd_period': 3}
+  Outputs per config: 2
+  Calculation: 1 configs x 2 outputs/config = 2 columns
+  Output columns: stoch_k_{fastk_period}, stoch_d_{fastk_period}
+
+WILLR:
+  Type: Period-based factor
+  Periods: [14]
+  Outputs per period: 1
+  Calculation: 1 periods x 1 outputs/period = 1 columns
+  Output columns: willr_{period}
+
+==========================================================================================
+COLUMN COUNT SUMMARY
+==========================================================================================
+
+Factor          Type         Count           Total Cols  
+------------------------------------------------------------------------------------------
+ADOSC           configs      1x1             1           
+ADX             periods      1x1             1           
+AROON           periods      1x3             3           
+ATR             periods      2x1             2           
+BBANDS          configs      1x5             5           
+CCI             periods      2x1             2           
+EMA             periods      5x1             5           
+KDJ             configs      1x3             3           
+MACD            configs      1x3             3           
+MFI             periods      1x1             1           
+MINUS_DI        periods      1x1             1           
+MOM             periods      1x1             1           
+OBV             static       static          1           
+PLUS_DI         periods      1x1             1           
+ROC             periods      1x1             1           
+RSI             periods      5x3             15          
+SAR             configs      1x1             1           
+SMA             periods      5x1             5           
+STOCH           configs      1x2             2           
+WILLR           periods      1x1             1           
+------------------------------------------------------------------------------------------
+TOTAL                                        55          
+
+==========================================================================================
+AUDIT FINDINGS
+==========================================================================================
+
+Metadata Claims:       85 columns
+Actual Calculation:    55 columns
+Difference:            30 columns MISSING
+
+ISSUE ANALYSIS:
+------------------------------------------------------------------------------------------
+The Layer1 configuration declares 85 total output columns in metadata.
+However, the actual factor configuration only generates 55 columns.
+This represents a 30 column shortfall.
+
+BREAKDOWN BY FACTOR TYPE:
+------------------------------------------------------------------------------------------
+
+Existing Factors (pre-existing):
+  ADX               1 columns
+  ATR               2 columns
+  BBANDS            5 columns
+  CCI               2 columns
+  EMA               5 columns
+  MACD              3 columns
+  MFI               1 columns
+  MINUS_DI          1 columns
+  MOM               1 columns
+  OBV               1 columns
+  PLUS_DI           1 columns
+  ROC               1 columns
+  RSI              15 columns
+  SMA               5 columns
+  STOCH             2 columns
+  WILLR             1 columns
+  SUBTOTAL         47 columns
+
+New Factors (recently added - SAR/AROON/ADOSC/KDJ):
+  SAR               1 columns
+  AROON             3 columns
+  ADOSC             1 columns
+  KDJ               3 columns
+  SUBTOTAL          8 columns
+
+Total from all factors: 55 columns
+
+==========================================================================================
+NEW FACTORS VERIFICATION
+==========================================================================================
+
+[OK] SAR: 1 columns generated
+[OK] AROON: 3 columns generated
+[OK] ADOSC: 1 columns generated
+[OK] KDJ: 3 columns generated
+
+==========================================================================================
+RECOMMENDATIONS
+==========================================================================================
+
+ACTION REQUIRED: The configuration is missing 30 columns.
+
+Gap Analysis: 55 actual vs 85 claimed = 30 columns missing
+
+Possible solutions:
+  1. Expand existing factor period/config counts
+  2. Add new indicator configurations
+  3. Add derived indicator variations
+  4. OR correct metadata to actual value (55)
+
+To reach 85 columns from current 55, you need +30 more columns:
+  Option A: Expand RSI from 5 periods to 15 periods
+           5 extra periods x 3 outputs = 15 columns (total RSI: 30)
+           Still need: 15 more columns
+
+  Option B: Add more EMA/SMA periods
+           EMA: 5 + 10 periods = 10 columns (instead of 5)
+           SMA: 5 + 10 periods = 10 columns (instead of 5)
+           Subtotal: +10 columns
+           Still need: 20 more columns
+
+  Option C: Add multiple MACD configurations
+           Current MACD: 1 config x 3 = 3 columns
+           Extended MACD: 10 configs x 3 = 30 columns (+27)
+           This would overshoot to 82 columns
+
+  Recommended: Balanced approach
+    - Keep SAR/AROON/ADOSC/KDJ as is (7 columns)
+    - Add more volatility indicators (Keltner Channels, etc)
+    - Expand existing multi-period factors
+    - Update metadata once configuration is finalized
+
+==========================================================================================

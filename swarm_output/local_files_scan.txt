@@ -1,0 +1,39 @@
+================================================================================
+本地历史版本文件扫描
+================================================================================
+
+【CSV文件】
+  AGENT1_LAYER1_COLUMN_NAMES.csv: 0.81 KB
+  factors_last40_rows_v1.0.1_multiperiod_588cols.csv: 132.97 KB
+  factors_last40_rows_v1.0.1_multiperiod_588cols_4decimal.csv: 132.97 KB
+  factors_last40_rows_v1.0.2_optimized.csv: 152.58 KB
+
+【CSV清理建议】
+  保留: factors_last40_rows_v1.0.3_smart.csv (最新版)
+  删除:
+    - AGENT1_LAYER1_COLUMN_NAMES.csv
+    - factors_last40_rows_v1.0.1_multiperiod_588cols.csv
+    - factors_last40_rows_v1.0.1_multiperiod_588cols_4decimal.csv
+    - factors_last40_rows_v1.0.2_optimized.csv
+
+【导出脚本】
+  export_last40_multiperiod.py: 2.49 KB
+  export_last40_multiperiod_v2.py: 5.50 KB
+  export_last40_multiperiod_v3_fixed.py: 4.61 KB
+
+【脚本清理建议】
+  保留: export_last40_multiperiod_v3_fixed.py (最新版)
+  删除:
+    - export_last40_multiperiod.py
+    - export_last40_multiperiod_v2.py
+
+【其他文件】
+  factors_numba_parallel.py.bak
+  indicators_derived.py.bak
+  indicators_new.py.bak
+  test_multiperiod_factors.py.bak
+  export_last40_multiperiod_v2.py
+
+建议全部删除
+
+================================================================================

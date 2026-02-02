@@ -1,0 +1,658 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "created_date": "2026-01-31",
+    "description": "三层因子架构配置文件 - 基础因子/复合因子/组合因子",
+    "total_factors": {
+      "layer1": 85,
+      "layer2": 37,
+      "layer3": 82,
+      "total": 204
+    }
+  },
+
+  "layer1_base_factors": {
+    "description": "第一层：基础因子 - 仅依赖OHLCV的纯TA-Lib/Numba计算",
+    "dependencies": ["OHLCV"],
+    "computation_type": "numba_jit",
+
+    "factors": {
+      "RSI": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "rsi_numba",
+        "params": {
+          "periods": [6, 12, 14, 21, 28]
+        },
+        "inputs": ["close"],
+        "outputs_per_period": 3,
+        "output_template": ["rsi_{period}", "rsi_{period}_overbought", "rsi_{period}_oversold"],
+        "description": "相对强弱指标"
+      },
+
+      "EMA": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "ema_numba",
+        "params": {
+          "periods": [5, 10, 20, 60, 120]
+        },
+        "inputs": ["close"],
+        "outputs_per_period": 1,
+        "output_template": ["ema_{period}"],
+        "description": "指数移动平均"
+      },
+
+      "SMA": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "sma_numba",
+        "params": {
+          "periods": [5, 10, 20, 60, 120]
+        },
+        "inputs": ["close"],
+        "outputs_per_period": 1,
+        "output_template": ["sma_{period}"],
+        "description": "简单移动平均"
+      },
+
+      "MACD": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "macd_numba",
+        "params": {
+          "configs": [
+            {"fast": 12, "slow": 26, "signal": 9}
+          ]
+        },
+        "inputs": ["close"],
+        "outputs_per_config": 3,
+        "output_template": ["macd_{fast}_{slow}_{signal}", "macd_signal_{fast}_{slow}_{signal}", "macd_hist_{fast}_{slow}_{signal}"],
+        "description": "平滑异同移动平均线"
+      },
+
+      "ATR": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "atr_numba",
+        "params": {
+          "periods": [14, 28]
+        },
+        "inputs": ["high", "low", "close"],
+        "outputs_per_period": 1,
+        "output_template": ["atr_{period}"],
+        "description": "真实波幅"
+      },
+
+      "BBANDS": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "bbands_numba",
+        "params": {
+          "configs": [
+            {"period": 20, "nbdevup": 2, "nbdevdn": 2}
+          ]
+        },
+        "inputs": ["close"],
+        "outputs_per_config": 5,
+        "output_template": ["bband_upper_{period}", "bband_middle_{period}", "bband_lower_{period}", "bband_width_{period}", "bband_pctb_{period}"],
+        "description": "布林带"
+      },
+
+      "STOCH": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "stoch_numba",
+        "params": {
+          "configs": [
+            {"fastk_period": 9, "slowk_period": 3, "slowd_period": 3}
+          ]
+        },
+        "inputs": ["high", "low", "close"],
+        "outputs_per_config": 2,
+        "output_template": ["stoch_k_{fastk_period}", "stoch_d_{fastk_period}"],
+        "description": "随机指标"
+      },
+
+      "ADX": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "adx_numba",
+        "params": {
+          "periods": [14]
+        },
+        "inputs": ["high", "low", "close"],
+        "outputs_per_period": 1,
+        "output_template": ["adx_{period}"],
+        "description": "平均趋向指标"
+      },
+
+      "PLUS_DI": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "plus_di_numba",
+        "params": {
+          "periods": [14]
+        },
+        "inputs": ["high", "low", "close"],
+        "outputs_per_period": 1,
+        "output_template": ["plus_di_{period}"],
+        "description": "正向指标"
+      },
+
+      "MINUS_DI": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "minus_di_numba",
+        "params": {
+          "periods": [14]
+        },
+        "inputs": ["high", "low", "close"],
+        "outputs_per_period": 1,
+        "output_template": ["minus_di_{period}"],
+        "description": "负向指标"
+      },
+
+      "CCI": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "cci_numba",
+        "params": {
+          "periods": [14, 20]
+        },
+        "inputs": ["high", "low", "close"],
+        "outputs_per_period": 1,
+        "output_template": ["cci_{period}"],
+        "description": "顺势指标"
+      },
+
+      "WILLR": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "willr_numba",
+        "params": {
+          "periods": [14]
+        },
+        "inputs": ["high", "low", "close"],
+        "outputs_per_period": 1,
+        "output_template": ["willr_{period}"],
+        "description": "威廉指标"
+      },
+
+      "MFI": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "mfi_numba",
+        "params": {
+          "periods": [14]
+        },
+        "inputs": ["high", "low", "close", "volume"],
+        "outputs_per_period": 1,
+        "output_template": ["mfi_{period}"],
+        "description": "资金流量指标"
+      },
+
+      "ROC": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "roc_numba",
+        "params": {
+          "periods": [12]
+        },
+        "inputs": ["close"],
+        "outputs_per_period": 1,
+        "output_template": ["roc_{period}"],
+        "description": "变动率指标"
+      },
+
+      "MOM": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "mom_numba",
+        "params": {
+          "periods": [10]
+        },
+        "inputs": ["close"],
+        "outputs_per_period": 1,
+        "output_template": ["mom_{period}"],
+        "description": "动量指标"
+      },
+
+      "OBV": {
+        "type": "talib",
+        "module": "indicators_numba",
+        "function": "obv_numba",
+        "params": {},
+        "inputs": ["close", "volume"],
+        "outputs_per_period": 1,
+        "output_template": ["obv"],
+        "description": "能量潮指标"
+      },
+
+      "SAR": {
+        "type": "numba",
+        "module": "indicators_new",
+        "function": "sar_numba",
+        "params": {
+          "configs": [
+            {"acceleration": 0.02, "maximum": 0.2}
+          ]
+        },
+        "inputs": ["high", "low"],
+        "outputs_per_config": 1,
+        "output_template": ["sar_{acceleration}_{maximum}"],
+        "description": "抛物线转向指标"
+      },
+
+      "AROON": {
+        "type": "numba",
+        "module": "indicators_new",
+        "function": "aroon_numba",
+        "params": {
+          "periods": [25]
+        },
+        "inputs": ["high", "low"],
+        "outputs_per_period": 3,
+        "output_template": ["aroon_up_{period}", "aroon_down_{period}", "aroon_osc_{period}"],
+        "description": "阿隆指标"
+      },
+
+      "ADOSC": {
+        "type": "numba",
+        "module": "indicators_new",
+        "function": "adosc_numba",
+        "params": {
+          "configs": [
+            {"fastperiod": 3, "slowperiod": 10}
+          ]
+        },
+        "inputs": ["high", "low", "close", "volume"],
+        "outputs_per_config": 1,
+        "output_template": ["adosc_{fastperiod}_{slowperiod}"],
+        "description": "A/D振荡器(DKX近似)"
+      },
+
+      "KDJ": {
+        "type": "numba",
+        "module": "indicators_derived",
+        "function": "kdj_k_numba",
+        "params": {
+          "configs": [
+            {"fastk_period": 9, "slowk_period": 3, "slowd_period": 3}
+          ]
+        },
+        "inputs": ["high", "low", "close"],
+        "outputs_per_config": 3,
+        "output_template": ["kdj_k_{fastk_period}", "kdj_d_{fastk_period}", "kdj_j_{fastk_period}"],
+        "description": "KDJ随机指标"
+      }
+    }
+  },
+
+  "layer2_composite_factors": {
+    "description": "第二层：复合因子 - 依赖第一层因子的组合计算",
+    "dependencies": ["layer1"],
+    "computation_type": "numba_jit",
+
+    "factors": {
+      "DMA": {
+        "type": "composite",
+        "module": "indicators_new",
+        "function": "dma_numba",
+        "depends_on": {
+          "layer1": ["SMA", "EMA"]
+        },
+        "params": {
+          "configs": [
+            {"short_period": 10, "long_period": 50}
+          ]
+        },
+        "inputs": ["close"],
+        "outputs_per_config": 2,
+        "output_template": ["dma_{short_period}_{long_period}", "dma_ama_{short_period}_{long_period}"],
+        "description": "平行线差指标，依赖短期和长期MA"
+      },
+
+      "MACD_GOLDEN_CROSS": {
+        "type": "signal",
+        "module": "indicators_derived",
+        "function": "detect_cross_above",
+        "depends_on": {
+          "layer1": ["MACD"]
+        },
+        "params": {
+          "signal_pairs": [
+            {"fast": "macd_12_26_9", "slow": "macd_signal_12_26_9"}
+          ]
+        },
+        "inputs": ["macd", "macd_signal"],
+        "outputs_per_pair": 1,
+        "output_template": ["macd_golden_cross"],
+        "description": "MACD金叉信号"
+      },
+
+      "MACD_DEATH_CROSS": {
+        "type": "signal",
+        "module": "indicators_derived",
+        "function": "detect_cross_below",
+        "depends_on": {
+          "layer1": ["MACD"]
+        },
+        "params": {
+          "signal_pairs": [
+            {"fast": "macd_12_26_9", "slow": "macd_signal_12_26_9"}
+          ]
+        },
+        "inputs": ["macd", "macd_signal"],
+        "outputs_per_pair": 1,
+        "output_template": ["macd_death_cross"],
+        "description": "MACD死叉信号"
+      },
+
+      "SAR_GOLDEN_CROSS": {
+        "type": "signal",
+        "module": "indicators_derived",
+        "function": "detect_cross_above",
+        "depends_on": {
+          "layer1": ["SAR"]
+        },
+        "params": {
+          "signal_pairs": [
+            {"fast": "close", "slow": "sar_0.02_0.2"}
+          ]
+        },
+        "inputs": ["close", "sar"],
+        "outputs_per_pair": 1,
+        "output_template": ["sar_golden_cross"],
+        "description": "SAR金叉信号（收盘价上穿SAR）"
+      },
+
+      "SAR_DEATH_CROSS": {
+        "type": "signal",
+        "module": "indicators_derived",
+        "function": "detect_cross_below",
+        "depends_on": {
+          "layer1": ["SAR"]
+        },
+        "params": {
+          "signal_pairs": [
+            {"fast": "close", "slow": "sar_0.02_0.2"}
+          ]
+        },
+        "inputs": ["close", "sar"],
+        "outputs_per_pair": 1,
+        "output_template": ["sar_death_cross"],
+        "description": "SAR死叉信号（收盘价下穿SAR）"
+      },
+
+      "DMA_GOLDEN_CROSS": {
+        "type": "signal",
+        "module": "indicators_derived",
+        "function": "detect_cross_above",
+        "depends_on": {
+          "layer2": ["DMA"]
+        },
+        "params": {
+          "signal_pairs": [
+            {"fast": "dma_10_50", "slow": "dma_ama_10_50"}
+          ]
+        },
+        "inputs": ["dma", "dma_ama"],
+        "outputs_per_pair": 1,
+        "output_template": ["dma_golden_cross"],
+        "description": "DMA金叉信号（DMA上穿AMA），依赖Layer2的DMA指标"
+      },
+
+      "DMA_DEATH_CROSS": {
+        "type": "signal",
+        "module": "indicators_derived",
+        "function": "detect_cross_below",
+        "depends_on": {
+          "layer2": ["DMA"]
+        },
+        "params": {
+          "signal_pairs": [
+            {"fast": "dma_10_50", "slow": "dma_ama_10_50"}
+          ]
+        },
+        "inputs": ["dma", "dma_ama"],
+        "outputs_per_pair": 1,
+        "output_template": ["dma_death_cross"],
+        "description": "DMA死叉信号（DMA下穿AMA），依赖Layer2的DMA指标"
+      },
+
+      "AROON_GOLDEN_CROSS": {
+        "type": "signal",
+        "module": "indicators_derived",
+        "function": "detect_cross_above",
+        "depends_on": {
+          "layer1": ["AROON"]
+        },
+        "params": {
+          "signal_pairs": [
+            {"fast": "aroon_up_25", "slow": "aroon_down_25"}
+          ]
+        },
+        "inputs": ["aroon_up", "aroon_down"],
+        "outputs_per_pair": 1,
+        "output_template": ["aroon_golden_cross"],
+        "description": "AROON金叉信号（上线上穿下线）"
+      },
+
+      "AROON_DEATH_CROSS": {
+        "type": "signal",
+        "module": "indicators_derived",
+        "function": "detect_cross_below",
+        "depends_on": {
+          "layer1": ["AROON"]
+        },
+        "params": {
+          "signal_pairs": [
+            {"fast": "aroon_up_25", "slow": "aroon_down_25"}
+          ]
+        },
+        "inputs": ["aroon_up", "aroon_down"],
+        "outputs_per_pair": 1,
+        "output_template": ["aroon_death_cross"],
+        "description": "AROON死叉信号（上线下穿下线）"
+      },
+
+      "CCI_HIGH_LEVEL": {
+        "type": "derived",
+        "module": "indicators_derived",
+        "function": "cci_high_cross_events",
+        "depends_on": {
+          "layer1": ["CCI"]
+        },
+        "params": {
+          "configs": [
+            {"cci_period": 14, "lookback": 6}
+          ]
+        },
+        "inputs": ["cci_14"],
+        "outputs_per_config": 3,
+        "output_template": ["cci_high_level", "cci_cross_100_recent", "cci_cross_neg100_recent"],
+        "description": "CCI高位检测（>300或<-300）"
+      },
+
+      "KDJK_CONSECUTIVE_1M": {
+        "type": "derived",
+        "module": "indicators_derived",
+        "function": "kdj_consecutive_periods",
+        "depends_on": {
+          "layer1": ["KDJ"]
+        },
+        "params": {
+          "configs": [
+            {"threshold_high": 85, "threshold_low": 15, "periods": 6},
+            {"threshold_high": 80, "threshold_low": 20, "periods": 6},
+            {"threshold_high": 75, "threshold_low": 25, "periods": 6}
+          ]
+        },
+        "inputs": ["kdj_k_9"],
+        "outputs_per_config": 2,
+        "output_template": ["kdjk_above_{threshold_high}_6p", "kdjk_below_{threshold_low}_6p"],
+        "description": "KDJK连续6周期检测（1分钟周期）",
+        "timeframe": "1m"
+      },
+
+      "KDJK_CONSECUTIVE_5M": {
+        "type": "derived",
+        "module": "indicators_derived",
+        "function": "kdj_consecutive_periods",
+        "depends_on": {
+          "layer1": ["KDJ"]
+        },
+        "params": {
+          "configs": [
+            {"threshold_high": 85, "threshold_low": 15, "periods": 3},
+            {"threshold_high": 80, "threshold_low": 20, "periods": 3},
+            {"threshold_high": 75, "threshold_low": 25, "periods": 3}
+          ]
+        },
+        "inputs": ["kdj_k_9"],
+        "outputs_per_config": 2,
+        "output_template": ["kdjk_above_{threshold_high}_3p", "kdjk_below_{threshold_low}_3p"],
+        "description": "KDJK连续3周期检测（5分钟周期）",
+        "timeframe": "5m"
+      },
+
+      "KDJK_CONSECUTIVE_15M": {
+        "type": "derived",
+        "module": "indicators_derived",
+        "function": "kdj_consecutive_periods",
+        "depends_on": {
+          "layer1": ["KDJ"]
+        },
+        "params": {
+          "configs": [
+            {"threshold_high": 85, "threshold_low": 15, "periods": 3},
+            {"threshold_high": 80, "threshold_low": 20, "periods": 3},
+            {"threshold_high": 75, "threshold_low": 25, "periods": 3}
+          ]
+        },
+        "inputs": ["kdj_k_9"],
+        "outputs_per_config": 2,
+        "output_template": ["kdjk_above_{threshold_high}_3p", "kdjk_below_{threshold_low}_3p"],
+        "description": "KDJK连续3周期检测（15分钟周期）",
+        "timeframe": "15m"
+      }
+    }
+  },
+
+  "layer3_combination_factors": {
+    "description": "第三层：组合因子 - 依赖第一层+第二层的复杂组合",
+    "dependencies": ["layer1", "layer2"],
+    "computation_type": "numba_jit",
+
+    "factors": {
+      "CCI_RAPID_CROSS": {
+        "type": "combination",
+        "module": "custom",
+        "function": "cci_rapid_cross_detector",
+        "depends_on": {
+          "layer1": ["CCI"],
+          "layer2": ["CCI_HIGH_LEVEL"]
+        },
+        "params": {
+          "configs": [
+            {"cci_period": 14}
+          ]
+        },
+        "logic": "检测CCI从300/-300快速6周期内穿越100/-100",
+        "inputs": ["cci_14", "cci_high_level", "cci_cross_100_recent"],
+        "outputs_per_config": 2,
+        "output_template": ["cci_rapid_cross_up", "cci_rapid_cross_down"],
+        "description": "CCI快速穿越组合信号"
+      },
+
+      "J_CLASS_FACTORS": {
+        "type": "extended",
+        "module": "indicators_numba_extended",
+        "function": "compute_j_class_factors",
+        "depends_on": {
+          "layer1": ["EMA", "SMA", "RSI", "MACD"],
+          "layer2": []
+        },
+        "params": {},
+        "inputs": ["open", "high", "low", "close", "volume"],
+        "outputs_total": 50,
+        "output_template": ["j1", "j2", "j3", "...", "j50"],
+        "description": "J类因子交叉组合特征（50个），涉及多均线、动量、市场微观结构"
+      },
+
+      "K_CLASS_FACTORS": {
+        "type": "extended",
+        "module": "indicators_numba_extended",
+        "function": "compute_k_class_factors",
+        "depends_on": {
+          "layer1": ["ATR", "ADX", "BBANDS", "CCI"],
+          "layer2": []
+        },
+        "params": {},
+        "inputs": ["open", "high", "low", "close", "volume"],
+        "outputs_total": 30,
+        "output_template": ["k1", "k2", "k3", "...", "k30"],
+        "description": "K类市场状态识别特征（30个），涉及波动率、趋势强度、布林带状态"
+      }
+    }
+  },
+
+  "computation_order": {
+    "description": "因子计算顺序规则",
+    "rules": [
+      "1. 必须先计算layer1的所有因子",
+      "2. layer2因子依赖layer1，必须在layer1完成后计算",
+      "3. layer3因子依赖layer1+layer2，必须最后计算",
+      "4. 同层内因子可以并行计算（256核并行）",
+      "5. 跨层因子不能并行，必须严格按层级顺序"
+    ],
+    "execution_strategy": {
+      "parallel_layer1": true,
+      "parallel_layer2": true,
+      "parallel_layer3": false,
+      "note": "layer3中的J/K类因子内部已向量化，不需要外部并行"
+    }
+  },
+
+  "validation_rules": {
+    "description": "因子验证规则",
+    "checks": [
+      "1. 所有因子输出必须是numpy数组",
+      "2. 数组长度必须等于输入OHLCV长度",
+      "3. NaN值只允许出现在前N个周期（N=max_period）",
+      "4. 因子值必须是有限数值（不允许inf）",
+      "5. layer2因子必须验证依赖的layer1因子已存在",
+      "6. layer3因子必须验证依赖的layer1+layer2因子已存在"
+    ]
+  },
+
+  "extension_guide": {
+    "description": "如何动态添加新因子",
+    "steps": [
+      "1. 确定因子属于哪一层（layer1/layer2/layer3）",
+      "2. 在对应层的'factors'字段添加因子配置",
+      "3. 指定'depends_on'字段声明依赖关系",
+      "4. 实现对应的计算函数（Numba JIT加速）",
+      "5. 更新metadata中的total_factors计数",
+      "6. 运行验证脚本确保依赖正确"
+    ],
+    "example_new_factor": {
+      "NEW_INDICATOR": {
+        "type": "talib",
+        "module": "indicators_custom",
+        "function": "new_indicator_numba",
+        "depends_on": {
+          "layer1": ["RSI", "EMA"]
+        },
+        "params": {
+          "periods": [10, 20]
+        },
+        "inputs": ["rsi_14", "ema_20"],
+        "outputs_per_period": 1,
+        "output_template": ["new_indicator_{period}"],
+        "description": "新指标示例"
+      }
+    }
+  }
+}

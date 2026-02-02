@@ -1,0 +1,238 @@
+================================================================================
+数值格式问题分析报告
+================================================================================
+
+【问题】
+整数值（0, 1）被格式化为 0.0000, 1.0000
+导致CSV文件中出现不必要的小数点
+
+【应该保持整数格式的列】
+
+1. Overbought/Oversold标志列: 42列
+   - rsi_6_overbought_1m: []
+   - rsi_6_oversold_1m: []
+   - rsi_12_overbought_1m: []
+   - rsi_12_oversold_1m: []
+   - rsi_14_overbought_1m: []
+   - rsi_14_oversold_1m: []
+   - rsi_21_overbought_1m: []
+   - rsi_21_oversold_1m: []
+   - rsi_24_overbought_1m: []
+   - rsi_24_oversold_1m: []
+   - rsi_28_overbought_1m: []
+   - rsi_28_oversold_1m: []
+   - rsi_35_overbought_1m: []
+   - rsi_35_oversold_1m: []
+   - rsi_6_overbought_5m: [np.float64(0.0)]
+   ... (共42列)
+
+2. Golden Cross/Death Cross标志列: 60列
+   - macd_golden_cross_1m: []
+   - macd_death_cross_1m: []
+   - sar_golden_cross_1m: []
+   - sar_death_cross_1m: []
+   - dma_golden_cross_1m: []
+   - dma_death_cross_1m: []
+   - aroon_golden_cross_1m: []
+   - aroon_death_cross_1m: []
+   - ema_golden_cross_5_10_1m: []
+   - ema_death_cross_5_10_1m: []
+   - ema_golden_cross_10_20_1m: []
+   - ema_death_cross_10_20_1m: []
+   - ema_golden_cross_20_60_1m: []
+   - ema_death_cross_20_60_1m: []
+   - sma_golden_cross_5_10_1m: []
+   ... (共60列)
+
+3. Consecutive检测列: 0列
+
+4. 其他整数列（值域为0/1/-1）: 57列
+   - cci_high_level_14_5m: [np.float64(0.0)]
+   - cci_cross_100_recent_14_5m: [np.float64(0.0), np.float64(1.0)]
+   - cci_cross_neg100_recent_14_5m: [np.float64(0.0), np.float64(1.0)]
+   - cci_high_level_20_5m: [np.float64(0.0)]
+   - cci_cross_100_recent_20_5m: [np.float64(0.0), np.float64(1.0)]
+   - cci_cross_neg100_recent_20_5m: [np.float64(1.0)]
+   - cci_high_level_28_5m: [np.float64(0.0)]
+   - cci_cross_100_recent_28_5m: [np.float64(0.0), np.float64(1.0)]
+   - cci_cross_neg100_recent_28_5m: [np.float64(0.0)]
+   - kdjk_above_85_3p_5m: [np.float64(0.0)]
+   - kdjk_below_15_3p_5m: [np.float64(1.0)]
+   - kdjk_above_80_3p_5m: [np.float64(0.0)]
+   - kdjk_below_20_3p_5m: [np.float64(1.0)]
+   - kdjk_above_75_3p_5m: [np.float64(0.0)]
+   - kdjk_below_25_3p_5m: [np.float64(1.0)]
+   - cci_rapid_cross_up_5m: [np.float64(0.0)]
+   - cci_rapid_cross_down_5m: [np.float64(0.0)]
+   - j5_5m: [np.float64(0.0)]
+   - j11_5m: [np.float64(-1.0), np.float64(0.0), np.float64(1.0)]
+   - j28_5m: [np.float64(0.0), np.float64(1.0)]
+   ... (共57列)
+
+【总结】
+应保持整数格式的列: 159列
+应保持浮点格式的列: 429列
+
+【完整整数列列表】
+1. aroon_death_cross_15m
+2. aroon_death_cross_1m
+3. aroon_death_cross_5m
+4. aroon_golden_cross_15m
+5. aroon_golden_cross_1m
+6. aroon_golden_cross_5m
+7. cci_cross_100_recent_14_15m
+8. cci_cross_100_recent_14_5m
+9. cci_cross_100_recent_20_15m
+10. cci_cross_100_recent_20_5m
+11. cci_cross_100_recent_28_15m
+12. cci_cross_100_recent_28_5m
+13. cci_cross_neg100_recent_14_15m
+14. cci_cross_neg100_recent_14_5m
+15. cci_cross_neg100_recent_20_15m
+16. cci_cross_neg100_recent_20_5m
+17. cci_cross_neg100_recent_28_15m
+18. cci_cross_neg100_recent_28_5m
+19. cci_high_level_14_15m
+20. cci_high_level_14_5m
+21. cci_high_level_20_15m
+22. cci_high_level_20_5m
+23. cci_high_level_28_15m
+24. cci_high_level_28_5m
+25. cci_rapid_cross_down_15m
+26. cci_rapid_cross_down_5m
+27. cci_rapid_cross_up_15m
+28. cci_rapid_cross_up_5m
+29. dma_death_cross_15m
+30. dma_death_cross_1m
+31. dma_death_cross_5m
+32. dma_golden_cross_15m
+33. dma_golden_cross_1m
+34. dma_golden_cross_5m
+35. ema_death_cross_10_20_15m
+36. ema_death_cross_10_20_1m
+37. ema_death_cross_10_20_5m
+38. ema_death_cross_20_60_15m
+39. ema_death_cross_20_60_1m
+40. ema_death_cross_20_60_5m
+41. ema_death_cross_5_10_15m
+42. ema_death_cross_5_10_1m
+43. ema_death_cross_5_10_5m
+44. ema_golden_cross_10_20_15m
+45. ema_golden_cross_10_20_1m
+46. ema_golden_cross_10_20_5m
+47. ema_golden_cross_20_60_15m
+48. ema_golden_cross_20_60_1m
+49. ema_golden_cross_20_60_5m
+50. ema_golden_cross_5_10_15m
+51. ema_golden_cross_5_10_1m
+52. ema_golden_cross_5_10_5m
+53. j11_15m
+54. j11_5m
+55. j28_15m
+56. j28_5m
+57. j31_15m
+58. j31_5m
+59. j32_15m
+60. j32_5m
+61. j33_15m
+62. j33_5m
+63. j34_15m
+64. j34_5m
+65. j35_15m
+66. j35_5m
+67. j5_15m
+68. j5_5m
+69. j6_15m
+70. k21_15m
+71. k21_5m
+72. k2_15m
+73. k2_5m
+74. k4_15m
+75. k4_5m
+76. kdjk_above_75_3p_15m
+77. kdjk_above_75_3p_5m
+78. kdjk_above_80_3p_15m
+79. kdjk_above_80_3p_5m
+80. kdjk_above_85_3p_15m
+81. kdjk_above_85_3p_5m
+82. kdjk_below_15_3p_15m
+83. kdjk_below_15_3p_5m
+84. kdjk_below_20_3p_15m
+85. kdjk_below_20_3p_5m
+86. kdjk_below_25_3p_15m
+87. kdjk_below_25_3p_5m
+88. macd_death_cross_15m
+89. macd_death_cross_1m
+90. macd_death_cross_5m
+91. macd_golden_cross_15m
+92. macd_golden_cross_1m
+93. macd_golden_cross_5m
+94. rsi_12_overbought_15m
+95. rsi_12_overbought_1m
+96. rsi_12_overbought_5m
+97. rsi_12_oversold_15m
+98. rsi_12_oversold_1m
+99. rsi_12_oversold_5m
+100. rsi_14_overbought_15m
+101. rsi_14_overbought_1m
+102. rsi_14_overbought_5m
+103. rsi_14_oversold_15m
+104. rsi_14_oversold_1m
+105. rsi_14_oversold_5m
+106. rsi_21_overbought_15m
+107. rsi_21_overbought_1m
+108. rsi_21_overbought_5m
+109. rsi_21_oversold_15m
+110. rsi_21_oversold_1m
+111. rsi_21_oversold_5m
+112. rsi_24_overbought_15m
+113. rsi_24_overbought_1m
+114. rsi_24_overbought_5m
+115. rsi_24_oversold_15m
+116. rsi_24_oversold_1m
+117. rsi_24_oversold_5m
+118. rsi_28_overbought_15m
+119. rsi_28_overbought_1m
+120. rsi_28_overbought_5m
+121. rsi_28_oversold_15m
+122. rsi_28_oversold_1m
+123. rsi_28_oversold_5m
+124. rsi_35_overbought_15m
+125. rsi_35_overbought_1m
+126. rsi_35_overbought_5m
+127. rsi_35_oversold_15m
+128. rsi_35_oversold_1m
+129. rsi_35_oversold_5m
+130. rsi_6_overbought_15m
+131. rsi_6_overbought_1m
+132. rsi_6_overbought_5m
+133. rsi_6_oversold_15m
+134. rsi_6_oversold_1m
+135. rsi_6_oversold_5m
+136. sar_death_cross_15m
+137. sar_death_cross_1m
+138. sar_death_cross_5m
+139. sar_golden_cross_15m
+140. sar_golden_cross_1m
+141. sar_golden_cross_5m
+142. sma_death_cross_10_20_15m
+143. sma_death_cross_10_20_1m
+144. sma_death_cross_10_20_5m
+145. sma_death_cross_20_60_15m
+146. sma_death_cross_20_60_1m
+147. sma_death_cross_20_60_5m
+148. sma_death_cross_5_10_15m
+149. sma_death_cross_5_10_1m
+150. sma_death_cross_5_10_5m
+151. sma_golden_cross_10_20_15m
+152. sma_golden_cross_10_20_1m
+153. sma_golden_cross_10_20_5m
+154. sma_golden_cross_20_60_15m
+155. sma_golden_cross_20_60_1m
+156. sma_golden_cross_20_60_5m
+157. sma_golden_cross_5_10_15m
+158. sma_golden_cross_5_10_1m
+159. sma_golden_cross_5_10_5m
+
+================================================================================
+分析完成

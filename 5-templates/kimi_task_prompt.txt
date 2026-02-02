@@ -1,0 +1,115 @@
+===============================================================================
+Kimi任务：因子计算移植到VnPy策略
+===============================================================================
+
+【任务背景】
+
+我需要将XGBoost训练端的因子计算逻辑移植到VnPy实盘策略中。
+
+- 训练端：256核并行批量计算，735个特征（245个基础因子×3周期）
+- VnPy端：单线程实时计算，当前仅10个示例因子
+- 核心问题：架构不兼容，需要代码移植和改造
+
+【源文件】
+
+工作目录：/home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/
+
+1. factors_numba_parallel.py（主文件，481行）
+   - generate_all_indicator_tasks()：定义所有因子任务
+   - calculate_all_factors_256cores()：主计算函数
+
+2. indicators_numba.py：基础指标库
+   - rsi_numba, ema_numba, sma_numba, macd_numba等
+
+3. indicators_numba_extended.py：扩展因子库
+   - compute_j_class_factors()：50个J类因子
+   - compute_k_class_factors()：30个K类因子
+   - compute_l_class_custom_patterns()：20个L类自定义因子
+   - compute_l_class_talib_patterns()：60个L类TA-Lib因子
+
+【目标文件】
+
+/home/mingrui/cta-skill/cta-quant/5-templates/fg00_xgboost_verify_20260131.py
+
+需要修改：
+- __init__()：添加1m/5m/15m多周期BarGenerator和ArrayManager
+- on_bar()：实现多周期K线处理
+- calculate_factors()：实现完整735个因子计算
+
+【详细任务要求】
+
+1. 分析factors_numba_parallel.py的generate_all_indicator_tasks()
+   - 提取245个基础因子的完整定义
+   - 理解每个因子的计算逻辑和参数
+
+2. 代码移植和改造
+   - 将256核并行架构改为VnPy单线程实时计算
+   - 去除Numba JIT装饰器，改用TA-Lib或NumPy
+   - 实现多周期数据管理（1m/5m/15m）
+
+3. 实现calculate_factors()方法
+   - 计算1m周期的245个因子
+   - 计算5m周期的245个因子
+   - 计算15m周期的245个因子
+   - 返回735个因子的列表
+
+4. 确保因子顺序一致
+   - 必须与模型的feature_cols顺序完全相同
+   - 可以从模型文件获取正确顺序：
+     /home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/FG00_XGBoost_NUMBA256_20260131_140151.pkl
+
+5. 边界情况处理
+   - NaN值处理：转换为0
+   - 数据不足处理：返回None
+   - 添加详细调试日志
+
+6. 验证测试
+   - 因子数量：735个
+   - 因子顺序：与feature_cols一致
+   - 模型预测：概率在0-1之间
+
+【参考：模型期望的前20个特征】
+
+rsi_6_1m
+rsi_6_overbought_1m
+rsi_6_oversold_1m
+rsi_12_1m
+rsi_12_overbought_1m
+rsi_12_oversold_1m
+rsi_14_1m
+rsi_14_overbought_1m
+rsi_14_oversold_1m
+rsi_21_1m
+rsi_21_overbought_1m
+rsi_21_oversold_1m
+rsi_28_1m
+rsi_28_overbought_1m
+rsi_28_oversold_1m
+ema_5_1m
+ema_10_1m
+ema_12_1m
+ema_20_1m
+ema_26_1m
+
+【成功标准】
+
+✅ 代码可运行，无语法错误
+✅ 因子数量：735个
+✅ 因子顺序与模型一致
+✅ 模型可正常预测
+✅ 多周期数据管理正常
+✅ 详细日志输出
+
+【交付物】
+
+1. 修改后的fg00_xgboost_verify_20260131.py
+2. 移植报告（记录过程和问题）
+3. 测试验证结果
+
+【详细文档】
+
+完整技术文档：/home/mingrui/cta-skill/cta-quant/5-templates/KIMI_TASK_FACTOR_MIGRATION.md
+
+请开始执行任务，自主完成所有步骤。有任何问题随时告知。
+
+===============================================================================

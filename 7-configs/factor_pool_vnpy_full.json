@@ -1,0 +1,57 @@
+﻿{
+  "description": "Full multi-period factor pool (1m/5m/15m) per c初步向量化数据功能.md, including基础/扩展/交叉/状态/形态; per-period suffix _1m/_5m/_15m except where noted.",
+  "periods": ["1m", "5m", "15m"],
+  "categories": {
+    "base_A_B_C_D": [
+      "price_percentile", "trend_slope", "momentum_z", "roc_acceleration", "rsi_signal", "atr_pct", "volatility_ratio", "volume_z", "volume_price_align", "macd_histogram",
+      "consecutive_up", "consecutive_down", "hammer_pattern", "doji_pattern", "price_acceleration",
+      "bars_since_high_5", "bars_since_high_10", "bars_since_high_20", "bars_since_high_40", "bars_since_high_80",
+      "bars_since_low_5", "bars_since_low_10", "bars_since_low_20", "bars_since_low_40", "bars_since_low_80",
+      "price_range_pct", "body_size", "upper_shadow", "lower_shadow", "close_position",
+      "volume_price_divergence", "volume_breakout", "obv_trend", "volume_ratio", "mfi", "ad_line",
+      "volume_dev_5", "volume_dev_10", "volume_dev_20", "volume_dev_40",
+      "price_volume_corr_10", "price_volume_corr_20", "price_volume_corr_30", "price_volume_corr_40", "price_volume_corr_50",
+      "returns_autocorr_1", "returns_autocorr_2", "returns_autocorr_3", "returns_autocorr_5", "returns_autocorr_10"
+    ],
+    "talib_E_F_G_H_I": [
+      "adx", "aroon_up", "aroon_down", "aroon_osc", "dx", "minus_di", "plus_di", "minus_dm", "plus_dm",
+      "cci", "stoch_k", "stoch_d", "stochf_k", "stochf_d", "stochrsi_k", "stochrsi_d", "ultosc",
+      "bbands_position", "bbands_width", "natr", "trange", "typprice_dev", "wclprice_dev",
+      "adosc_change", "bop", "willr", "adxr", "var_pct", "tsf_dev", "linearreg_dev", "linearreg_angle"
+    ],
+    "cross_J": [
+      "ma5_ma20_distance", "ma10_ma60_distance", "ma20_ma120_distance", "ema5_ema20_distance", "ma_bull_stack_strength", "ma_bear_stack_strength", "price_ma60_deviation", "ma_convergence", "ma_slope_diff", "price_vwap_deviation",
+      "rsi_ma20_consistency", "macd_di_consistency", "adx_macd_combo", "rsi_price_pos_combo", "boll_pos_vol_combo", "kdj_vol_combo", "cci_break_adx_combo", "mom_roc_combo", "dkx_madkx_cross_strength", "obv_price_trend_combo",
+      "wick_pressure_ratio", "body_ratio", "close_intraday_pos", "intraday_range_pct", "gap_pct", "runup_strength", "momentum_decay", "vol_price_sync", "price_accel_2nd", "volatility_spike_flag",
+      "rolling_skew_5", "rolling_skew_10", "rolling_skew_20", "rolling_skew_40", "rolling_skew_80",
+      "rolling_kurt_5", "rolling_kurt_10", "rolling_kurt_20", "rolling_kurt_40", "rolling_kurt_80",
+      "short_vs_long_trend", "short_vs_long_vol", "rsi_short_vs_long", "macd_fast_vs_slow", "atr_short_vs_long", "reg_channel_pos_multi", "vol_multiscale_ratio", "momentum_decay_multi", "volatility_cone_pct", "hurst_approx"
+    ],
+    "regime_K": [
+      "adx_trend_strength_level", "trend_direction", "trend_stability_r2", "trend_consistency_ma_stack", "trend_acceleration", "di_diff_strength", "aroon_trend_signal", "price_channel_pos", "breakout_strength", "trend_life_bars",
+      "range_strength", "price_congestion", "range_width", "sideways_days", "rsi_mid_range", "macd_hist_small", "volume_shrink", "ma_convergence_degree", "body_overlap_ratio", "volatility_ratio_near1",
+      "breakout_confirm", "fake_breakout_flag", "top_reversal_flag", "bottom_reversal_flag", "v_reversal_strength", "rsi_divergence", "macd_divergence", "volume_price_divergence_state", "pullback_confirm", "regime_score"
+    ],
+    "pattern_L": [
+      "two_crows", "three_black_crows", "three_inside", "three_line_strike", "three_outside", "three_stars_south", "three_white_soldiers", "abandoned_baby", "advance_block", "belt_hold",
+      "breakaway", "closing_marubozu", "conceal_baby_swallow", "counterattack", "dark_cloud_cover", "doji", "doji_star", "dragonfly_doji", "engulfing", "evening_doji_star",
+      "evening_star", "gap_sideside_white", "gravestone_doji", "hammer", "hanging_man", "harami", "harami_cross", "high_wave", "hikkake", "hikkake_modified",
+      "homing_pigeon", "identical_three_crows", "in_neck", "inverted_hammer", "kicking", "kicking_by_length", "ladder_bottom", "long_legged_doji", "long_line", "marubozu",
+      "matching_low", "mat_hold", "morning_doji_star", "morning_star", "on_neck", "piercing", "rickshaw_man", "rise_fall_three_methods", "separating_lines", "shooting_star",
+      "short_line", "spinning_top", "stalled_pattern", "stick_sandwich", "takuri", "tasuki_gap", "thrusting", "tristar", "unique_three_river", "upside_gap_two_crows",
+      "xside_gap_three_methods",
+      "long_upper_shadow", "long_lower_shadow", "cross_star", "bald_bullish_candle", "bald_bearish_candle", "gap_up", "gap_down", "island_reversal", "consecutive_limit_up", "consecutive_limit_down",
+      "shrink_cross_star", "surge_bullish", "surge_bearish", "bullish_engulfing", "bearish_engulfing", "evening_star_custom", "morning_star_custom", "three_crows_custom", "three_soldiers_custom", "double_pattern_dist"
+    ],
+    "signals_optional": [
+      "zigzag_valley", "zigzag_peak", "bs1", "bs2", "bs3", "bs4"
+    ]
+  },
+  "notes": [
+    "Compute per period and append suffix _1m/_5m/_15m for all except signals_optional and regime (regime可只用15m).",
+    "Data alignment: 1m baseline, 5m/15m resample then forward-fill (column expansion).",
+    "Prefer vectorized batch computation; avoid per-bar loops.",
+    "Candle/pattern flags可用TA-Lib CDL或自定义布尔，命名保持布尔输出。",
+    "signals_optional 仅用于训练/标注，不用于实时。"
+  ]
+}

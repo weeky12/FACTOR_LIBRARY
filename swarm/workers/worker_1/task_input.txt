@@ -1,0 +1,55 @@
+从MySQL数据库读取fg00合约的1分钟K线数据
+
+任务要求：
+1. 连接本地MySQL数据库（host='localhost', user='root', database='vnpy'）
+2. 查询fg00合约2025-01-01至2025-01-31的1分钟数据
+3. 提取字段：datetime, open_price, high_price, low_price, close_price, volume
+4. 验证数据完整性（检查行数、缺失值）
+5. 保存数据到：/tmp/fg00_data.csv
+
+执行脚本：
+```python
+import pymysql
+import pandas as pd
+
+# 连接MySQL
+conn = pymysql.connect(
+    host='localhost',
+    port=3306,
+    user='root',
+    password='',
+    database='vnpy'
+)
+
+# 查询数据
+query = """
+SELECT
+    datetime,
+    open_price as open,
+    high_price as high,
+    low_price as low,
+    close_price as close,
+    volume
+FROM dbbardata
+WHERE symbol = 'fg00'
+  AND interval = '1m'
+  AND datetime >= '2025-01-01'
+  AND datetime <= '2025-01-31'
+ORDER BY datetime
+"""
+
+df = pd.read_sql(query, conn)
+conn.close()
+
+# 验证数据
+print(f'✅ 数据查询成功')
+print(f'   行数: {len(df):,}')
+print(f'   时间范围: {df["datetime"].iloc[0]} 至 {df["datetime"].iloc[-1]}')
+print(f'   缺失值: {df.isna().sum().sum()}')
+
+# 保存数据
+df.to_csv('/tmp/fg00_data.csv', index=False)
+print(f'✅ 数据已保存: /tmp/fg00_data.csv')
+```
+
+请在服务器上执行以上Python代码，并返回执行结果。

@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(dir /s /b *向量化*.md)",
+      "Bash(done)",
+      "Bash(ls:*)",
+      "Bash(python:*)",
+      "mcp__sequential-thinking__sequentialthinking",
+      "Bash(ssh mingrui@ip1.e0123.cn -p 1122 \"mkdir -p /home/mingrui/cta/fg00_732_factors && echo ''服务器连接成功'' && echo ''工作目录已创建''\")",
+      "Bash(scp:*)",
+      "Bash(ssh:*)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "sequential-thinking",
+    "chrome-devtools"
+  ]
+}

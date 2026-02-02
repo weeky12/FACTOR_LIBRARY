@@ -1,0 +1,189 @@
+================================================================================
+Agent 4: 多周期测试（1m/5m/15m）
+================================================================================
+
+[1] 生成测试数据
+  数据行数: 1000
+
+[2] 计算多周期因子（1m/5m/15m）
+  输出行数: 900
+  输出列数: 684
+  预期列数: 684列（228×3）
+
+[3] 周期统计
+  1分钟: 228列
+  5分钟: 228列
+  15分钟: 228列
+  总计: 684列
+
+[4] P0因子统计
+  1分钟P0: 33列
+  5分钟P0: 33列
+  15分钟P0: 33列
+  总计: 99列
+
+[5] 数据质量检查
+  总单元格: 615,600
+  NaN值: 6290 (1.02%)
+  Inf值: 0
+
+[6] 验证结果
+  [OK] 列数正确 (684 >= 684)
+  [WARNING] NaN比例偏高 (1.02%)
+
+[7] 保存测试结果（最后40行）
+  文件: C:\Users\Administrator\.claude\skills\cta-quant\swarm_output\multiperiod_test_result.csv
+
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+[SUCCESS] Agent 4完成
+================================================================================
+>...
+        warmup_periods=100
+    )
+  File "C:\Users\Administrator\.claude\skills\cta-quant\5-templates\numba-256cores\factors_3layer_main.py", line 320, in calculate_all_factors_3layer
+    return calculate_multiperiod_factors(df_1m, n_jobs=n_jobs, warmup_periods=warmup_periods)
+  File "C:\Users\Administrator\.claude\skills\cta-quant\5-templates\numba-256cores\factors_3layer_main.py", line 195, in calculate_multiperiod_factors
+    factors_1m = calculate_single_period_factors(
+        df_1m,
+    ...<3 lines>...
+        warmup_periods=0  # 修复：暂不截断，保持与5m/15m对齐
+    )
+  File "C:\Users\Administrator\.claude\skills\cta-quant\5-templates\numba-256cores\factors_3layer_main.py", line 78, in calculate_single_period_factors
+    layer1_factors = calculate_layer1_factors(
+        df,
+    ...<2 lines>...
+        n_jobs=n_jobs
+    )
+  File "C:\Users\Administrator\.claude\skills\cta-quant\5-templates\numba-256cores\layer1_base_calculator.py", line 397, in calculate_layer1_factors
+    with Pool(processes=n_jobs, maxtasksperchild=10) as pool:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\veighna_studio\Lib\multiprocessing\context.py", line 119, in Pool
+    return Pool(processes, initializer, initargs, maxtasksperchild,
+                context=self.get_context())
+  File "C:\veighna_studio\Lib\multiprocessing\pool.py", line 215, in __init__
+    self._repopulate_pool()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\veighna_studio\Lib\multiprocessing\pool.py", line 306, in _repopulate_pool
+    return self._repopulate_pool_static(self._ctx, self.Process,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+                                        self._processes,
+                                        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+                                        self._maxtasksperchild,
+                                        ^^^^^^^^^^^^^^^^^^^^^^^
+                                        self._wrap_exception)
+                                        ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\veighna_studio\Lib\multiprocessing\pool.py", line 329, in _repopulate_pool_static
+    w.start()
+    ~~~~~~~^^
+  File "C:\veighna_studio\Lib\multiprocessing\process.py", line 121, in start
+    self._popen = self._Popen(self)
+                  ~~~~~~~~~~~^^^^^^
+  File "C:\veighna_studio\Lib\multiprocessing\context.py", line 337, in _Popen
+    return Popen(process_obj)
+  File "C:\veighna_studio\Lib\multiprocessing\popen_spawn_win32.py", line 47, in __init__
+    prep_data = spawn.get_preparation_data(process_obj._name)
+  File "C:\veighna_studio\Lib\multiprocessing\spawn.py", line 164, in get_preparation_data
+    _check_not_importing_main()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\veighna_studio\Lib\multiprocessing\spawn.py", line 140, in _check_not_importing_main
+    raise RuntimeError('''
+    ...<16 lines>...
+    ''')
+RuntimeError: 
+        An attempt has been made to start a new process before the
+        current process has finished its bootstrapping phase.
+
+        This probably means that you are not using fork to start your
+        child processes and you have forgotten to use the proper idiom
+        in the main module:
+
+            if __name__ == '__main__':
+                freeze_support()
+                ...
+
+        The "freeze_support()" line can be omitted if the program
+        is not going to be frozen to produce an executable.
+
+        To fix this issue, refer to the "Safe importing of main module"
+        section in https://docs.python.org/3/library/multiprocessing.html
+        

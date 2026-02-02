@@ -1,0 +1,4 @@
+ImportError while loading conftest 'C:\Users\Administrator\.claude\skills\cta-quant\5-templates\numba-256cores\ga_optimizer\tests\conftest.py'.
+__init__.py:40: in <module>
+    from .chromosome import Chromosome
+E   ImportError: cannot import name 'Chromosome' from 'ga_optimizer.chromosome' (C:\Users\Administrator\.claude\skills\cta-quant\5-templates\numba-256cores\ga_optimizer\chromosome.py)

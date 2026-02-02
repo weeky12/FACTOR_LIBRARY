@@ -1,0 +1,37 @@
+================================================================================
+P0因子计算测试报告
+================================================================================
+
+【模块导入测试】
+  ✅ factors_3layer_main.calculate_all_factors_3layer
+  ✅ layer3_combination_calculator.calculate_layer3_factors
+
+【生成测试数据】
+  ✅ 生成测试数据: 200条
+
+【计算因子（单周期）】
+  ❌ 因子计算失败: [Errno 2] No such file or directory: 'factor_config.json'
+
+错误详情:
+Traceback (most recent call last):
+  File "C:\Users\Administrator\.claude\skills\cta-quant\swarm_output\p0_agent3_test_calculation.py", line 57, in <module>
+    factors = calculate_all_factors_3layer(
+        df,
+    ...<2 lines>...
+        warmup_periods=50
+    )
+  File "C:\Users\Administrator\.claude\skills\cta-quant\5-templates\numba-256cores\factors_3layer_main.py", line 322, in calculate_all_factors_3layer
+    return calculate_single_period_factors(
+        df_1m,
+    ...<3 lines>...
+        warmup_periods=warmup_periods
+    )
+  File "C:\Users\Administrator\.claude\skills\cta-quant\5-templates\numba-256cores\factors_3layer_main.py", line 70, in calculate_single_period_factors
+    layer1_config = load_layer1_config()
+  File "C:\Users\Administrator\.claude\skills\cta-quant\5-templates\numba-256cores\layer1_base_calculator.py", line 53, in load_layer1_config
+    with open(config_path, 'r', encoding='utf-8') as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'factor_config.json'
+
+
+================================================================================

@@ -1,0 +1,291 @@
+{
+  "results": {
+    "RSI": {
+      "type": "periods",
+      "periods": [
+        6,
+        12,
+        14,
+        21,
+        28
+      ],
+      "outputs_per_period": 3,
+      "num_periods": 5,
+      "total_columns": 15,
+      "outputs": [
+        "rsi_{period}",
+        "rsi_{period}_overbought",
+        "rsi_{period}_oversold"
+      ]
+    },
+    "EMA": {
+      "type": "periods",
+      "periods": [
+        5,
+        10,
+        20,
+        60,
+        120
+      ],
+      "outputs_per_period": 1,
+      "num_periods": 5,
+      "total_columns": 5,
+      "outputs": [
+        "ema_{period}"
+      ]
+    },
+    "SMA": {
+      "type": "periods",
+      "periods": [
+        5,
+        10,
+        20,
+        60,
+        120
+      ],
+      "outputs_per_period": 1,
+      "num_periods": 5,
+      "total_columns": 5,
+      "outputs": [
+        "sma_{period}"
+      ]
+    },
+    "MACD": {
+      "type": "configs",
+      "configs": [
+        {
+          "fast": 12,
+          "slow": 26,
+          "signal": 9
+        }
+      ],
+      "outputs_per_config": 3,
+      "num_configs": 1,
+      "total_columns": 3,
+      "outputs": [
+        "macd_{fast}_{slow}_{signal}",
+        "macd_signal_{fast}_{slow}_{signal}",
+        "macd_hist_{fast}_{slow}_{signal}"
+      ]
+    },
+    "ATR": {
+      "type": "periods",
+      "periods": [
+        14,
+        28
+      ],
+      "outputs_per_period": 1,
+      "num_periods": 2,
+      "total_columns": 2,
+      "outputs": [
+        "atr_{period}"
+      ]
+    },
+    "BBANDS": {
+      "type": "configs",
+      "configs": [
+        {
+          "period": 20,
+          "nbdevup": 2,
+          "nbdevdn": 2
+        }
+      ],
+      "outputs_per_config": 5,
+      "num_configs": 1,
+      "total_columns": 5,
+      "outputs": [
+        "bband_upper_{period}",
+        "bband_middle_{period}",
+        "bband_lower_{period}",
+        "bband_width_{period}",
+        "bband_pctb_{period}"
+      ]
+    },
+    "STOCH": {
+      "type": "configs",
+      "configs": [
+        {
+          "fastk_period": 9,
+          "slowk_period": 3,
+          "slowd_period": 3
+        }
+      ],
+      "outputs_per_config": 2,
+      "num_configs": 1,
+      "total_columns": 2,
+      "outputs": [
+        "stoch_k_{fastk_period}",
+        "stoch_d_{fastk_period}"
+      ]
+    },
+    "ADX": {
+      "type": "periods",
+      "periods": [
+        14
+      ],
+      "outputs_per_period": 1,
+      "num_periods": 1,
+      "total_columns": 1,
+      "outputs": [
+        "adx_{period}"
+      ]
+    },
+    "PLUS_DI": {
+      "type": "periods",
+      "periods": [
+        14
+      ],
+      "outputs_per_period": 1,
+      "num_periods": 1,
+      "total_columns": 1,
+      "outputs": [
+        "plus_di_{period}"
+      ]
+    },
+    "MINUS_DI": {
+      "type": "periods",
+      "periods": [
+        14
+      ],
+      "outputs_per_period": 1,
+      "num_periods": 1,
+      "total_columns": 1,
+      "outputs": [
+        "minus_di_{period}"
+      ]
+    },
+    "CCI": {
+      "type": "periods",
+      "periods": [
+        14,
+        20
+      ],
+      "outputs_per_period": 1,
+      "num_periods": 2,
+      "total_columns": 2,
+      "outputs": [
+        "cci_{period}"
+      ]
+    },
+    "WILLR": {
+      "type": "periods",
+      "periods": [
+        14
+      ],
+      "outputs_per_period": 1,
+      "num_periods": 1,
+      "total_columns": 1,
+      "outputs": [
+        "willr_{period}"
+      ]
+    },
+    "MFI": {
+      "type": "periods",
+      "periods": [
+        14
+      ],
+      "outputs_per_period": 1,
+      "num_periods": 1,
+      "total_columns": 1,
+      "outputs": [
+        "mfi_{period}"
+      ]
+    },
+    "ROC": {
+      "type": "periods",
+      "periods": [
+        12
+      ],
+      "outputs_per_period": 1,
+      "num_periods": 1,
+      "total_columns": 1,
+      "outputs": [
+        "roc_{period}"
+      ]
+    },
+    "MOM": {
+      "type": "periods",
+      "periods": [
+        10
+      ],
+      "outputs_per_period": 1,
+      "num_periods": 1,
+      "total_columns": 1,
+      "outputs": [
+        "mom_{period}"
+      ]
+    },
+    "OBV": {
+      "type": "static",
+      "total_columns": 1,
+      "outputs": [
+        "obv"
+      ]
+    },
+    "SAR": {
+      "type": "configs",
+      "configs": [
+        {
+          "acceleration": 0.02,
+          "maximum": 0.2
+        }
+      ],
+      "outputs_per_config": 1,
+      "num_configs": 1,
+      "total_columns": 1,
+      "outputs": [
+        "sar_{acceleration}_{maximum}"
+      ]
+    },
+    "AROON": {
+      "type": "periods",
+      "periods": [
+        25
+      ],
+      "outputs_per_period": 3,
+      "num_periods": 1,
+      "total_columns": 3,
+      "outputs": [
+        "aroon_up_{period}",
+        "aroon_down_{period}",
+        "aroon_osc_{period}"
+      ]
+    },
+    "ADOSC": {
+      "type": "configs",
+      "configs": [
+        {
+          "fastperiod": 3,
+          "slowperiod": 10
+        }
+      ],
+      "outputs_per_config": 1,
+      "num_configs": 1,
+      "total_columns": 1,
+      "outputs": [
+        "adosc_{fastperiod}_{slowperiod}"
+      ]
+    },
+    "KDJ": {
+      "type": "configs",
+      "configs": [
+        {
+          "fastk_period": 9,
+          "slowk_period": 3,
+          "slowd_period": 3
+        }
+      ],
+      "outputs_per_config": 3,
+      "num_configs": 1,
+      "total_columns": 3,
+      "outputs": [
+        "kdj_k_{fastk_period}",
+        "kdj_d_{fastk_period}",
+        "kdj_j_{fastk_period}"
+      ]
+    }
+  },
+  "total_calculated": 55,
+  "metadata_claimed": 85,
+  "difference": -30
+}

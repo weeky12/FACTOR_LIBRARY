@@ -1,0 +1,171 @@
+# 配置错误示例对比表
+
+## 失败案例：12个EMA/SMA金叉死叉因子
+
+┌─────────────────────────┬────────────────────────┬─────────────────────────────┬──────────────────┬─────────────────────────────┬────────────────────────────────────┐
+│ 因子名称                │ 配置中的inputs         │ Layer1实际列名              │ 代码匹配逻辑     │ 匹配结果                    │ 错误信息                           │
+├─────────────────────────┼────────────────────────┼─────────────────────────────┼──────────────────┼─────────────────────────────┼────────────────────────────────────┤
+│ EMA_GOLDEN_CROSS_5_10   │ ["ema_5", "ema_10"]    │ ["ema_5_1m", "ema_10_1m"]   │ 缺失             │ input_arrays=[] (长度0)     │ 信号检测需要2个输入序列，实际: 0  │
+│ EMA_DEATH_CROSS_5_10    │ ["ema_5", "ema_10"]    │ ["ema_5_1m", "ema_10_1m"]   │ 缺失             │ input_arrays=[] (长度0)     │ 信号检测需要2个输入序列，实际: 0  │
+│ EMA_GOLDEN_CROSS_10_20  │ ["ema_10", "ema_20"]   │ ["ema_10_1m", "ema_20_1m"]  │ 缺失             │ input_arrays=[] (长度0)     │ 信号检测需要2个输入序列，实际: 0  │
+│ EMA_DEATH_CROSS_10_20   │ ["ema_10", "ema_20"]   │ ["ema_10_1m", "ema_20_1m"]  │ 缺失             │ input_arrays=[] (长度0)     │ 信号检测需要2个输入序列，实际: 0  │
+│ EMA_GOLDEN_CROSS_20_60  │ ["ema_20", "ema_60"]   │ ["ema_20_1m", "ema_60_1m"]  │ 缺失             │ input_arrays=[] (长度0)     │ 信号检测需要2个输入序列，实际: 0  │
+│ EMA_DEATH_CROSS_20_60   │ ["ema_20", "ema_60"]   │ ["ema_20_1m", "ema_60_1m"]  │ 缺失             │ input_arrays=[] (长度0)     │ 信号检测需要2个输入序列，实际: 0  │
+│ SMA_GOLDEN_CROSS_5_10   │ ["sma_5", "sma_10"]    │ ["sma_5_1m", "sma_10_1m"]   │ 缺失             │ input_arrays=[] (长度0)     │ 信号检测需要2个输入序列，实际: 0  │
+│ SMA_DEATH_CROSS_5_10    │ ["sma_5", "sma_10"]    │ ["sma_5_1m", "sma_10_1m"]   │ 缺失             │ input_arrays=[] (长度0)     │ 信号检测需要2个输入序列，实际: 0  │
+│ SMA_GOLDEN_CROSS_10_20  │ ["sma_10", "sma_20"]   │ ["sma_10_1m", "sma_20_1m"]  │ 缺失             │ input_arrays=[] (长度0)     │ 信号检测需要2个输入序列，实际: 0  │
+│ SMA_DEATH_CROSS_10_20   │ ["sma_10", "sma_20"]   │ ["sma_10_1m", "sma_20_1m"]  │ 缺失             │ input_arrays=[] (长度0)     │ 信号检测需要2个输入序列，实际: 0  │
+│ SMA_GOLDEN_CROSS_20_60  │ ["sma_20", "sma_60"]   │ ["sma_20_1m", "sma_60_1m"]  │ 缺失             │ input_arrays=[] (长度0)     │ 信号检测需要2个输入序列，实际: 0  │
+│ SMA_DEATH_CROSS_20_60   │ ["sma_20", "sma_60"]   │ ["sma_20_1m", "sma_60_1m"]  │ 缺失             │ input_arrays=[] (长度0)     │ 信号检测需要2个输入序列，实际: 0  │
+└─────────────────────────┴────────────────────────┴─────────────────────────────┴──────────────────┴─────────────────────────────┴────────────────────────────────────┘
+
+## 成功案例：MACD/SAR/AROON金叉死叉
+
+┌───────────────────────┬─────────────────────────────┬──────────────────────────────────────────────┬─────────────────────────────────────┬────────────────────────────────────┬──────────────────┐
+│ 因子名称              │ 配置中的inputs              │ Layer1实际列名                               │ 代码匹配逻辑                        │ 匹配结果                           │ 执行结果         │
+├───────────────────────┼─────────────────────────────┼──────────────────────────────────────────────┼─────────────────────────────────────┼────────────────────────────────────┼──────────────────┤
+│ MACD_GOLDEN_CROSS     │ ["macd", "macd_signal"]     │ ["macd_12_26_9_1m", "macd_signal_12_26_9_1m"]│ 硬编码 (elif inp == "macd")         │ input_arrays=[macd, signal] (长度2)│ 成功生成信号     │
+│ SAR_GOLDEN_CROSS      │ ["close", "sar"]            │ ["close", "sar_0.02_0.2_1m"]                 │ 硬编码 (elif inp == "sar")          │ input_arrays=[close, sar] (长度2)  │ 成功生成信号     │
+│ AROON_GOLDEN_CROSS    │ ["aroon_up", "aroon_down"]  │ ["aroon_up_25_1m", "aroon_down_25_1m"]       │ 硬编码 (elif inp == "aroon_up")     │ input_arrays=[up, down] (长度2)    │ 成功生成信号     │
+│ DMA_GOLDEN_CROSS      │ ["dma", "dma_ama"]          │ ["dma_10_50_1m", "dma_ama_10_50_1m"]         │ 硬编码 (elif inp == "dma")          │ input_arrays=[dma, ama] (长度2)    │ 成功生成信号     │
+└───────────────────────┴─────────────────────────────┴──────────────────────────────────────────────┴─────────────────────────────────────┴────────────────────────────────────┴──────────────────┘
+
+## 关键发现
+
+### 失败原因
+
+所有12个EMA/SMA金叉死叉因子失败的共同点：
+
+1. 配置中inputs使用无后缀名称：["ema_5", "ema_10"]
+2. Layer1实际生成的列名带后缀：["ema_5_1m", "ema_10_1m"]
+3. 代码中缺少对 "ema_5", "ema_10", "sma_5" 等通用输入的匹配逻辑
+4. 导致 input_arrays 为空数组（长度0）
+5. 触发错误："信号检测需要2个输入序列，实际: 0"
+
+### 成功原因
+
+MACD/SAR/AROON/DMA金叉死叉成功的共同点：
+
+1. 配置中inputs使用特殊名称：["macd", "macd_signal"]
+2. 代码中硬编码了这些特殊名称的匹配逻辑
+3. 能够正确从Layer1/Layer2中找到对应列（自动添加后缀）
+4. input_arrays 成功填充2个元素
+5. 顺利执行交叉检测并生成信号
+
+## 配置与代码的不匹配示例
+
+### 示例1: EMA_GOLDEN_CROSS_5_10
+
+**factor_config.json (第482-492行)**:
+```json
+"EMA_GOLDEN_CROSS_5_10": {
+  "type": "signal",
+  "module": "indicators_derived",
+  "function": "detect_cross_above",
+  "depends_on": {"layer1": ["EMA"]},
+  "params": {"signal_pairs": [{"fast": "ema_5", "slow": "ema_10"}]},
+  "inputs": ["ema_5", "ema_10"],  // ❌ 问题：无后缀
+  "outputs_per_pair": 1,
+  "output_template": ["ema_golden_cross_5_10"],
+  "description": "EMA(5)金叉EMA(10)"
+}
+```
+
+**Layer1实际生成的列**:
+```python
+# layer1_base_calculator.py 生成的列名
+columns = [
+    'ema_5_1m',   # ✅ 实际存在
+    'ema_10_1m',  # ✅ 实际存在
+    'ema_20_1m',
+    ...
+]
+```
+
+**layer2_composite_calculator.py 处理逻辑 (第153-205行)**:
+```python
+elif factor_type == 'signal':
+    input_arrays = []
+    for inp in inputs:  # inputs = ["ema_5", "ema_10"]
+        if inp == 'close':
+            input_arrays.append(data['close'])
+        elif inp == 'sar':
+            # 处理sar
+        elif inp == 'macd':
+            # 处理macd
+        elif inp == 'macd_signal':
+            # 处理macd_signal
+        # ... 其他硬编码case
+
+        # ❌ 没有 elif inp == 'ema_5' 或通用匹配逻辑！
+        # 结果：inp='ema_5' 和 inp='ema_10' 都被跳过
+        # input_arrays 保持为 []
+
+    if len(input_arrays) == 2:
+        signal = func(input_arrays[0], input_arrays[1])
+    else:
+        raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+        # ❌ 触发此错误！
+```
+
+## 正确的处理逻辑应该是
+
+```python
+elif factor_type == 'signal':
+    input_arrays = []
+    for inp in inputs:
+        if inp == 'close':
+            input_arrays.append(data['close'])
+        else:
+            # 通用逻辑：自动添加后缀
+            target_col = f"{inp}{suffix}"  # "ema_5" → "ema_5_1m"
+
+            if target_col in data['layer1']:
+                input_arrays.append(data['layer1'][target_col])
+            elif target_col in data['layer2']:
+                input_arrays.append(data['layer2'][target_col])
+            else:
+                # 模糊匹配兜底
+                matching_cols = [col for col in data['layer1'].keys()
+                               if col.startswith(f"{inp}_") and suffix in col]
+                if matching_cols:
+                    input_arrays.append(data['layer1'][matching_cols[0]])
+                else:
+                    raise ValueError(f"无法找到输入列: {inp} (期望: {target_col})")
+
+    if len(input_arrays) == 2:
+        signal = func(input_arrays[0], input_arrays[1])
+    else:
+        raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+```
+
+## 修复验证清单
+
+修复完成后需要验证的内容：
+
+- [ ] 12个EMA/SMA金叉死叉因子成功生成
+- [ ] 每个因子输出1列，共12列
+- [ ] 列名格式正确（如 ema_golden_cross_5_10_1m）
+- [ ] 数值范围正确（0或1）
+- [ ] 信号数量合理（不全为0）
+- [ ] Layer2总列数达到37列
+- [ ] 单周期总列数达到196列
+
+## 受影响的代码文件
+
+1. **layer2_composite_calculator.py** (主要修改)
+   - 函数: calculate_composite_task()
+   - 行数: 第153-205行
+   - 修改内容: 添加通用输入匹配逻辑
+
+2. **factor_config.json** (无需修改)
+   - 配置已正确，问题在代码处理逻辑
+
+3. **test_layer2_composite_calculator.py** (建议添加)
+   - 添加EMA/SMA金叉死叉的单元测试
+   - 确保修复后不会再次出现类似问题
+
+---
+
+生成时间: 2026-01-31
+下一步: 实施修复方案，添加通用输入匹配逻辑

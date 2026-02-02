@@ -1,0 +1,193 @@
+================================================================================
+因子数据导出脚本 - v1.0.1-extended验证
+================================================================================
+
+[1/4] 生成测试数据...
+   测试数据: 5000 条
+
+[2/4] 计算因子（单周期，196列预期）...
+
+================================================================================
+计算单周期因子 (suffix=_1m)
+================================================================================
+数据长度: 5,000 条
+并行核心: 256
+连续周期: 6
+预热期: 100 条
+
+============================================================
+第一层：基础因子计算（Layer1）
+============================================================
+  >> 预热 Numba JIT 编译（首次运行需要等待）...
+    [OK] Numba 预热完成
+  >> 计算第一层基础因子_1m
+     使用 256 核并行计算（系统共 256 核）
+     任务数量: 48个
+     [OK] 完成: 1.1秒 (42.4个任务/秒)
+     生成列数: 77列
+[OK] Layer1完成: 77 列
+
+============================================================
+第二层：复合因子计算（Layer2）
+============================================================
+
+============================================================
+第二层复合因子计算 (Layer2)
+============================================================
+数据长度: 5000
+Layer1因子: 77 列
+后缀: _1m
+连续周期: 6
+并行核心: 256
+
+[步骤1] 计算DMA复合指标...
+  [OK] DMA计算完成: 2 列
+
+[步骤2] 生成Layer2计算任务...
+  [OK] 生成任务数: 27
+
+[步骤3] 并行计算 (256核)...
+Traceback (most recent call last):
+  File "/home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/layer2_composite_calculator.py", line 205, in calculate_composite_task
+    raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+ValueError: 信号检测需要2个输入序列，实际: 0
+Traceback (most recent call last):
+  File "/home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/layer2_composite_calculator.py", line 205, in calculate_composite_task
+    raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+ValueError: 信号检测需要2个输入序列，实际: 0
+Traceback (most recent call last):
+  File "/home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/layer2_composite_calculator.py", line 205, in calculate_composite_task
+    raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+ValueError: 信号检测需要2个输入序列，实际: 0
+Traceback (most recent call last):
+  File "/home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/layer2_composite_calculator.py", line 205, in calculate_composite_task
+    raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+ValueError: 信号检测需要2个输入序列，实际: 0
+Traceback (most recent call last):
+  File "/home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/layer2_composite_calculator.py", line 205, in calculate_composite_task
+    raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+ValueError: 信号检测需要2个输入序列，实际: 0
+Traceback (most recent call last):
+  File "/home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/layer2_composite_calculator.py", line 205, in calculate_composite_task
+    raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+ValueError: 信号检测需要2个输入序列，实际: 0
+Traceback (most recent call last):
+  File "/home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/layer2_composite_calculator.py", line 205, in calculate_composite_task
+    raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+ValueError: 信号检测需要2个输入序列，实际: 0
+Traceback (most recent call last):
+  File "/home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/layer2_composite_calculator.py", line 205, in calculate_composite_task
+    raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+ValueError: 信号检测需要2个输入序列，实际: 0
+Traceback (most recent call last):
+  File "/home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/layer2_composite_calculator.py", line 205, in calculate_composite_task
+    raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+ValueError: 信号检测需要2个输入序列，实际: 0
+Traceback (most recent call last):
+  File "/home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/layer2_composite_calculator.py", line 205, in calculate_composite_task
+    raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+ValueError: 信号检测需要2个输入序列，实际: 0
+Traceback (most recent call last):
+  File "/home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/layer2_composite_calculator.py", line 205, in calculate_composite_task
+    raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+ValueError: 信号检测需要2个输入序列，实际: 0
+Traceback (most recent call last):
+  File "/home/mingrui/cta-skill/cta-quant/5-templates/numba-256cores/layer2_composite_calculator.py", line 205, in calculate_composite_task
+    raise ValueError(f"信号检测需要2个输入序列，实际: {len(input_arrays)}")
+ValueError: 信号检测需要2个输入序列，实际: 0
+    [ERROR] 复合因子 EMA_DEATH_CROSS_5_10 计算失败: 信号检测需要2个输入序列，实际: 0
+    [ERROR] 复合因子 EMA_GOLDEN_CROSS_10_20 计算失败: 信号检测需要2个输入序列，实际: 0
+    [ERROR] 复合因子 EMA_GOLDEN_CROSS_5_10 计算失败: 信号检测需要2个输入序列，实际: 0
+    [ERROR] 复合因子 EMA_DEATH_CROSS_10_20 计算失败: 信号检测需要2个输入序列，实际: 0
+    [ERROR] 复合因子 EMA_DEATH_CROSS_20_60 计算失败: 信号检测需要2个输入序列，实际: 0
+    [ERROR] 复合因子 EMA_GOLDEN_CROSS_20_60 计算失败: 信号检测需要2个输入序列，实际: 0
+    [ERROR] 复合因子 SMA_GOLDEN_CROSS_5_10 计算失败: 信号检测需要2个输入序列，实际: 0
+    [ERROR] 复合因子 SMA_DEATH_CROSS_5_10 计算失败: 信号检测需要2个输入序列，实际: 0
+    [ERROR] 复合因子 SMA_GOLDEN_CROSS_10_20 计算失败: 信号检测需要2个输入序列，实际: 0
+    [ERROR] 复合因子 SMA_DEATH_CROSS_10_20 计算失败: 信号检测需要2个输入序列，实际: 0
+    [ERROR] 复合因子 SMA_DEATH_CROSS_20_60 计算失败: 信号检测需要2个输入序列，实际: 0
+    [ERROR] 复合因子 SMA_GOLDEN_CROSS_20_60 计算失败: 信号检测需要2个输入序列，实际: 0
+
+[步骤4] 合并计算结果...
+
+============================================================
+[OK] Layer2计算完成
+  输出列数: 25
+  耗时: 1.91秒
+============================================================
+
+[OK] Layer2完成: 25 列
+
+============================================================
+第三层：组合因子计算（Layer3）
+============================================================
+
+============================================================
+第三层组合因子计算 (Layer3)
+============================================================
+数据长度: 5000
+Layer1因子: 77 列
+Layer2因子: 25 列
+后缀: _1m
+
+[步骤1] 计算CCI快速穿越组合...
+  [OK] CCI快速穿越组合: 2 列
+
+[步骤2] 计算J类因子交叉组合特征...
+  [OK] J类因子: 50 列
+
+[步骤3] 计算K类市场状态识别特征...
+  [OK] K类因子: 30 列
+
+[步骤4] 合并计算结果...
+
+============================================================
+[OK] Layer3计算完成
+  输出列数: 82
+  耗时: 0.07秒
+============================================================
+
+[OK] Layer3完成: 82 列
+
+============================================================
+合并三层因子
+============================================================
+
+[INFO] 去掉预热期（前 100 行）
+  原始长度: 5,000 条
+  去除后: 4,900 条
+  剩余NaN值: 0 个
+
+================================================================================
+[SUCCESS] 单周期因子计算完成
+================================================================================
+  总因子数: 184 列
+  数据行数: 4,900 条
+  总耗时: 5.4秒
+  平均速度: 34.2 列/秒
+================================================================================
+
+   [OK] 因子计算完成
+   实际列数: 184 列
+   数据行数: 4900 行
+   计算耗时: 5.39 秒
+
+[3/4] 提取最后40行数据...
+   提取数据: 40 行 × 184 列
+
+[4/4] 导出到CSV...
+   [OK] 已导出: factors_last40_rows_v1.0.1.csv
+
+================================================================================
+数据质量检查
+================================================================================
+包含NaN的列数: 0
+
+包含Inf的列数: 0
+
+================================================================================
+[SUCCESS] 数据导出完成！
+================================================================================
+文件: factors_last40_rows_v1.0.1.csv
+行数: 40
+列数: 184

@@ -1,0 +1,195 @@
+================================================================================
+Agent 3: 测试完整集成
+================================================================================
+
+[1] 生成测试数据
+  数据行数: 200
+
+[2] 计算单周期因子（1m）
+  输出行数: 150
+  输出列数: 228
+  预期列数: 228列（77+37+114）
+
+[3] P0因子统计
+  P0因子列数: 33
+  预期: 32列
+
+  P0因子列表:
+    - p1_dma_bullish_1m
+    - p1_dma_death_cross_1m
+    - p1_dma_golden_cross_1m
+    - p1_dma_strength_1m
+    - p2_divergence_strength_high_1m
+    - p2_divergence_strength_low_1m
+    - p2_macd_divergence_high_1m
+    - p2_macd_divergence_low_1m
+    - p3_dkx_bullish_1m
+    - p3_dkx_death_cross_1m
+    - p3_dkx_golden_cross_1m
+    - p4_skdj_d_overbought_1m
+    - p4_skdj_d_oversold_1m
+    - p4_skdj_k_overbought_1m
+    - p4_skdj_k_oversold_1m
+    - p5_kdj_death_cross_1m
+    - p5_kdj_death_cross_high_1m
+    - p5_kdj_golden_cross_1m
+    - p5_kdj_golden_cross_low_1m
+    - p6_cci_extreme_high_1m
+    - p6_cci_extreme_low_1m
+    - p6_cci_reversal_from_high_1m
+    - p6_cci_reversal_from_low_1m
+    - p7_sar_bullish_1m
+    - p7_sar_distance_1m
+    - p7_sar_reversal_down_1m
+    - p7_sar_reversal_up_1m
+    - p8_bearish_consensus_1m
+    - p8_bullish_consensus_1m
+    - p8_signal_strength_1m
+    - p8_triple_overbought_1m
+    - p8_triple_oversold_1m
+    - plus_di_14_1m
+
+[4] 数据质量检查
+  NaN值总数: 16
+  Inf值总数: 0
+
+[5] 验证结果
+  [OK] 列数正确（228 >= 228）
+  [OK] P0因子完整（33 >= 32）
+
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+=
+[SUCCESS] Agent 3完成
+================================================================================
+r1_factors
+    with Pool(processes=n_jobs, maxtasksperchild=10) as pool:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\veighna_studio\Lib\multiprocessing\context.py", line 119, in Pool
+    return Pool(processes, initializer, initargs, maxtasksperchild,
+                context=self.get_context())
+  File "C:\veighna_studio\Lib\multiprocessing\pool.py", line 215, in __init__
+    self._repopulate_pool()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\veighna_studio\Lib\multiprocessing\pool.py", line 306, in _repopulate_pool
+    return self._repopulate_pool_static(self._ctx, self.Process,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+                                        self._processes,
+                                        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+                                        self._maxtasksperchild,
+                                        ^^^^^^^^^^^^^^^^^^^^^^^
+                                        self._wrap_exception)
+                                        ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\veighna_studio\Lib\multiprocessing\pool.py", line 329, in _repopulate_pool_static
+    w.start()
+    ~~~~~~~^^
+  File "C:\veighna_studio\Lib\multiprocessing\process.py", line 121, in start
+    self._popen = self._Popen(self)
+                  ~~~~~~~~~~~^^^^^^
+  File "C:\veighna_studio\Lib\multiprocessing\context.py", line 337, in _Popen
+    return Popen(process_obj)
+  File "C:\veighna_studio\Lib\multiprocessing\popen_spawn_win32.py", line 47, in __init__
+    prep_data = spawn.get_preparation_data(process_obj._name)
+  File "C:\veighna_studio\Lib\multiprocessing\spawn.py", line 164, in get_preparation_data
+    _check_not_importing_main()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\veighna_studio\Lib\multiprocessing\spawn.py", line 140, in _check_not_importing_main
+    raise RuntimeError('''
+    ...<16 lines>...
+    ''')
+RuntimeError: 
+        An attempt has been made to start a new process before the
+        current process has finished its bootstrapping phase.
+
+        This probably means that you are not using fork to start your
+        child processes and you have forgotten to use the proper idiom
+        in the main module:
+
+            if __name__ == '__main__':
+                freeze_support()
+                ...
+
+        The "freeze_support()" line can be omitted if the program
+        is not going to be frozen to produce an executable.
+
+        To fix this issue, refer to the "Safe importing of main module"
+        section in https://docs.python.org/3/library/multiprocessing.html
+        

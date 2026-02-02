@@ -1,0 +1,47 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.0.1, pluggy-1.6.0 -- C:\veighna_studio\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Administrator\.claude\skills\cta-quant\5-templates\numba-256cores
+configfile: pytest.ini
+plugins: anyio-4.9.0, asyncio-1.3.0, cov-7.0.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 36 items
+
+tests/test_checkpoint.py::test_checkpoint_creation PASSED                [  2%]
+tests/test_checkpoint.py::test_checkpoint_creation_with_defaults PASSED  [  5%]
+tests/test_checkpoint.py::test_checkpoint_save_load PASSED               [  8%]
+tests/test_checkpoint.py::test_checkpoint_to_dict PASSED                 [ 11%]
+tests/test_checkpoint.py::test_checkpoint_from_dict PASSED               [ 13%]
+tests/test_checkpoint.py::test_checkpoint_manager_init PASSED            [ 16%]
+tests/test_checkpoint.py::test_save_checkpoint_default_name PASSED       [ 19%]
+tests/test_checkpoint.py::test_save_checkpoint_custom_name PASSED        [ 22%]
+tests/test_checkpoint.py::test_load_checkpoint_by_generation PASSED      [ 25%]
+tests/test_checkpoint.py::test_load_checkpoint_by_filename PASSED        [ 27%]
+tests/test_checkpoint.py::test_load_checkpoint_not_found PASSED          [ 30%]
+tests/test_checkpoint.py::test_get_latest_checkpoint PASSED              [ 33%]
+tests/test_checkpoint.py::test_get_latest_checkpoint_empty PASSED        [ 36%]
+tests/test_checkpoint.py::test_list_checkpoints PASSED                   [ 38%]
+tests/test_checkpoint.py::test_cleanup_old_checkpoints PASSED            [ 41%]
+tests/test_checkpoint.py::test_cleanup_old_checkpoints_no_action PASSED  [ 44%]
+tests/test_checkpoint.py::test_checkpoint_with_large_population PASSED   [ 47%]
+tests/test_checkpoint.py::test_create_checkpoint_helper PASSED           [ 50%]
+tests/test_checkpoint.py::test_create_checkpoint_without_metadata PASSED [ 52%]
+tests/test_checkpoint.py::test_should_auto_save PASSED                   [ 55%]
+tests/test_checkpoint.py::test_get_checkpoint_info PASSED                [ 58%]
+tests/test_checkpoint.py::test_get_checkpoint_info_not_found PASSED      [ 61%]
+tests/test_checkpoint.py::test_resume_training PASSED                    [ 63%]
+tests/test_checkpoint.py::test_resume_training_from_latest PASSED        [ 66%]
+tests/test_checkpoint.py::test_resume_training_no_checkpoint PASSED      [ 69%]
+tests/test_checkpoint.py::test_save_checkpoint_exception PASSED          [ 72%]
+tests/test_checkpoint.py::test_load_checkpoint_corrupted PASSED          [ 75%]
+tests/test_checkpoint.py::test_load_checkpoint_pickle_error PASSED       [ 77%]
+tests/test_checkpoint.py::test_cleanup_with_delete_error PASSED          [ 80%]
+tests/test_checkpoint.py::test_checkpoint_with_empty_population PASSED   [ 83%]
+tests/test_checkpoint.py::test_checkpoint_with_negative_values PASSED    [ 86%]
+tests/test_checkpoint.py::test_checkpoint_with_very_long_history PASSED  [ 88%]
+tests/test_checkpoint.py::test_concurrent_save PASSED                    [ 91%]
+tests/test_checkpoint.py::test_checkpoint_filename_format PASSED         [ 94%]
+tests/test_checkpoint.py::test_get_checkpoint_info_by_filename PASSED    [ 97%]
+tests/test_checkpoint.py::test_main_program PASSED                       [100%]
+
+============================= 36 passed in 1.38s ==============================

@@ -1,0 +1,48 @@
+# 遗传算法优化选中的20个因子
+# 生成时间: 2026-02-01
+
+selected_factor_indices = [
+    16,
+    2,
+    76,
+    48,
+    69,
+    13,
+    58,
+    62,
+    73,
+    81,
+    45,
+    49,
+    398,
+    543,
+    238,
+    553,
+    546,
+    280,
+    119,
+    645,
+]
+
+selected_factor_names = [
+    'rsi_28_overbought_1m',
+    'rsi_6_oversold_1m',
+    'kdj_j_9_1m',
+    'bband_pctb_20_1m',
+    'aroon_osc_25_1m',
+    'rsi_24_overbought_1m',
+    'willr_14_1m',
+    'obv_1m',
+    'adosc_3_10_1m',
+    'sar_golden_cross_1m',
+    'bband_middle_20_1m',
+    'stoch_k_9_1m',
+    'k5_5m',
+    'cci_high_level_14_15m',
+    'rsi_21_overbought_5m',
+    'ema_death_cross_5_10_15m',
+    'cci_high_level_20_15m',
+    'plus_di_14_5m',
+    'j4_1m',
+    'k24_15m',
+]

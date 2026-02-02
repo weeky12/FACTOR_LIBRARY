@@ -1,0 +1,70 @@
+================================================================================
+P0优先因子文件扫描报告
+================================================================================
+
+【P0相关文档】
+  - 2-core-rules\594_factors_verification.md
+  - 2-core-rules\732_factors_mandatory.md
+  - 2-core-rules\core_rules_summary.md
+  - 2-core-rules\execution_checklist.md
+  - 2-core-rules\factor-combination-rules.md
+  - 2-core-rules\fitness-evaluation-rules.md
+  - 2-core-rules\symmetric_rules.md
+  - 2-core-rules\xgboost_training_standards.md
+  - 4-guides\factor-computation-optimization.md
+  - 4-guides\genetic-algorithm-optimization.md
+  - 4-guides\multi-timeframe\03-factor-computation.md
+  - 5-templates\factor-library-732\README.md
+  - 5-templates\numba-256cores\ANALYSIS_EXECUTIVE_SUMMARY.md
+  - 5-templates\numba-256cores\AUDIT_SUMMARY.md
+  - 5-templates\numba-256cores\BUGFIX_REPORT_20260131.md
+  - 5-templates\numba-256cores\CLEANUP_EXECUTION_REPORT_20260131.md
+  - 5-templates\numba-256cores\CLEANUP_SUMMARY_20260131.md
+  - 5-templates\numba-256cores\COMPREHENSIVE_ANALYSIS_FINAL.md
+  - 5-templates\numba-256cores\FACTOR_CLASSIFICATION.md
+  - 5-templates\numba-256cores\FACTOR_COUNT_ANALYSIS_REPORT.md
+  - 5-templates\numba-256cores\FINAL_TEST_SUMMARY.md
+  - 5-templates\numba-256cores\INTEGRATION_REPORT.md
+  - 5-templates\numba-256cores\LAYER2_FIX_REPORT.md
+  - 5-templates\numba-256cores\README_ANALYSIS_COMPLETE.md
+  - 5-templates\numba-256cores\SERVER_VALIDATION_REPORT.md
+  - 5-templates\numba-256cores\SOLUTION_COMPARISON_REPORT.md
+  - 5-templates\numba-256cores\WORKER1_DESIGN_SUMMARY.md
+  - SKILL.md
+  - WELCOME.md
+  - temp\L类因子删除完成报告.md
+  - temp\P0优先级因子设计.md
+  - temp\P0信号组合规则添加报告.md
+  - temp\P0文档更新完成报告.md
+  - temp\execution_checklist_backup.md
+  - temp\上下文管理和记忆优化方案.md
+  - temp\上下文管理实施完成报告.md
+  - temp\因子体系v2.0变更报告.md
+  - temp\因子库v2.0更新完成报告.md
+  - temp\因子文档关联分析报告.md
+  - temp\因子计算优化文档完成报告.md
+  - temp\因子计算工程架构设计v2.0.md
+  - temp\文档冲突审查报告v2.0.md
+  - temp\文档拆分完成报告.md
+  - temp\自动加载配置完成报告.md
+  - temp\遗传算法文档架构完成报告.md
+  - 文档清理完成报告.md
+
+共找到 46 个P0相关文档
+
+【P0相关Python文件】
+
+共找到 0 个P0相关脚本
+
+【因子配置文件】
+  ✅ 5-templates/numba-256cores/factor_config.json: 25.71 KB
+  ✅ 7-configs/standard_parameters.md: 15.40 KB
+
+【Layer3组合因子（P0信号）】
+  ✅ layer3_combination_calculator.py: 12.59 KB
+     P0关键字出现次数: 0
+
+【factor_config.json中的P0配置】
+  ❌ 未找到layer3_combinations配置
+
+================================================================================

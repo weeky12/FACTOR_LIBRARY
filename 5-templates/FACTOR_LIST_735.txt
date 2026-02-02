@@ -1,0 +1,321 @@
+================================================================================
+因子库完整列表 (735个因子)
+================================================================================
+
+================================================================================
+1m周期因子 (245个) - 5m和15m周期结构相同
+================================================================================
+
+## RSI系列 (15个)
+   1. rsi_6_1m
+   2. rsi_6_overbought_1m
+   3. rsi_6_oversold_1m
+   4. rsi_12_1m
+   5. rsi_12_overbought_1m
+   6. rsi_12_oversold_1m
+   7. rsi_14_1m
+   8. rsi_14_overbought_1m
+   9. rsi_14_oversold_1m
+  10. rsi_21_1m
+  11. rsi_21_overbought_1m
+  12. rsi_21_oversold_1m
+  13. rsi_28_1m
+  14. rsi_28_overbought_1m
+  15. rsi_28_oversold_1m
+
+## EMA系列 (7个)
+   1. ema_5_1m
+   2. ema_10_1m
+   3. ema_12_1m
+   4. ema_20_1m
+   5. ema_26_1m
+   6. ema_30_1m
+   7. ema_60_1m
+
+## SMA系列 (5个)
+   1. sma_5_1m
+   2. sma_10_1m
+   3. sma_20_1m
+   4. sma_30_1m
+   5. sma_60_1m
+
+## MACD系列 (11个)
+   1. macd_12_26_9_1m
+   2. macd_signal_12_26_9_1m
+   3. macd_hist_12_26_9_1m
+   4. macd_golden_cross_1m
+   5. macd_death_cross_1m
+   6. macd_6_13_5_1m
+   7. macd_signal_6_13_5_1m
+   8. macd_hist_6_13_5_1m
+   9. macd_19_39_9_1m
+  10. macd_signal_19_39_9_1m
+  11. macd_hist_19_39_9_1m
+
+## ATR系列 (6个)
+   1. atr_7_1m
+   2. atr_7_pct_1m
+   3. atr_14_1m
+   4. atr_14_pct_1m
+   5. atr_21_1m
+   6. atr_21_pct_1m
+
+## 布林带系列 (15个)
+   1. bb_upper_10_1m
+   2. bb_middle_10_1m
+   3. bb_lower_10_1m
+   4. bb_width_10_1m
+   5. bb_position_10_1m
+   6. bb_upper_20_1m
+   7. bb_middle_20_1m
+   8. bb_lower_20_1m
+   9. bb_width_20_1m
+  10. bb_position_20_1m
+  11. bb_upper_30_1m
+  12. bb_middle_30_1m
+  13. bb_lower_30_1m
+  14. bb_width_30_1m
+  15. bb_position_30_1m
+
+## STOCH系列 (5个)
+   1. stoch_k_5_1m
+   2. stoch_d_5_1m
+   3. stoch_golden_cross_1m
+   4. stoch_k_14_1m
+   5. stoch_d_14_1m
+
+## ADX系列 (4个)
+   1. adx_14_1m
+   2. adx_14_strong_1m
+   3. adx_20_1m
+   4. adx_20_strong_1m
+
+## PLUS_DI系列 (2个)
+   1. plus_di_14_1m
+   2. plus_di_20_1m
+
+## MINUS_DI系列 (2个)
+   1. minus_di_14_1m
+   2. minus_di_20_1m
+
+## CCI系列 (6个)
+   1. cci_14_1m
+   2. cci_14_overbought_1m
+   3. cci_14_oversold_1m
+   4. cci_20_1m
+   5. cci_20_overbought_1m
+   6. cci_20_oversold_1m
+
+## WILLR系列 (2个)
+   1. willr_14_1m
+   2. willr_28_1m
+
+## MFI系列 (1个)
+   1. mfi_14_1m
+
+## ROC系列 (2个)
+   1. roc_10_1m
+   2. roc_20_1m
+
+## MOM系列 (1个)
+   1. mom_10_1m
+
+## OBV系列 (1个)
+   1. obv_1m
+
+## J类因子 (50个)
+   1. j_factor_1_1m
+   2. j_factor_2_1m
+   3. j_factor_3_1m
+   4. j_factor_4_1m
+   5. j_factor_5_1m
+   6. j_factor_6_1m
+   7. j_factor_7_1m
+   8. j_factor_8_1m
+   9. j_factor_9_1m
+  10. j_factor_10_1m
+  11. j_factor_11_1m
+  12. j_factor_12_1m
+  13. j_factor_13_1m
+  14. j_factor_14_1m
+  15. j_factor_15_1m
+  16. j_factor_16_1m
+  17. j_factor_17_1m
+  18. j_factor_18_1m
+  19. j_factor_19_1m
+  20. j_factor_20_1m
+  21. j_factor_21_1m
+  22. j_factor_22_1m
+  23. j_factor_23_1m
+  24. j_factor_24_1m
+  25. j_factor_25_1m
+  26. j_factor_26_1m
+  27. j_factor_27_1m
+  28. j_factor_28_1m
+  29. j_factor_29_1m
+  30. j_factor_30_1m
+  31. j_factor_31_1m
+  32. j_factor_32_1m
+  33. j_factor_33_1m
+  34. j_factor_34_1m
+  35. j_factor_35_1m
+  36. j_factor_36_1m
+  37. j_factor_37_1m
+  38. j_factor_38_1m
+  39. j_factor_39_1m
+  40. j_factor_40_1m
+  41. j_factor_41_1m
+  42. j_factor_42_1m
+  43. j_factor_43_1m
+  44. j_factor_44_1m
+  45. j_factor_45_1m
+  46. j_factor_46_1m
+  47. j_factor_47_1m
+  48. j_factor_48_1m
+  49. j_factor_49_1m
+  50. j_factor_50_1m
+
+## K类因子 (30个)
+   1. k_factor_1_1m
+   2. k_factor_2_1m
+   3. k_factor_3_1m
+   4. k_factor_4_1m
+   5. k_factor_5_1m
+   6. k_factor_6_1m
+   7. k_factor_7_1m
+   8. k_factor_8_1m
+   9. k_factor_9_1m
+  10. k_factor_10_1m
+  11. k_factor_11_1m
+  12. k_factor_12_1m
+  13. k_factor_13_1m
+  14. k_factor_14_1m
+  15. k_factor_15_1m
+  16. k_factor_16_1m
+  17. k_factor_17_1m
+  18. k_factor_18_1m
+  19. k_factor_19_1m
+  20. k_factor_20_1m
+  21. k_factor_21_1m
+  22. k_factor_22_1m
+  23. k_factor_23_1m
+  24. k_factor_24_1m
+  25. k_factor_25_1m
+  26. k_factor_26_1m
+  27. k_factor_27_1m
+  28. k_factor_28_1m
+  29. k_factor_29_1m
+  30. k_factor_30_1m
+
+## L类因子 (80个)
+   1. l_custom_1_1m
+   2. l_custom_2_1m
+   3. l_custom_3_1m
+   4. l_custom_4_1m
+   5. l_custom_5_1m
+   6. l_custom_6_1m
+   7. l_custom_7_1m
+   8. l_custom_8_1m
+   9. l_custom_9_1m
+  10. l_custom_10_1m
+  11. l_custom_11_1m
+  12. l_custom_12_1m
+  13. l_custom_13_1m
+  14. l_custom_14_1m
+  15. l_custom_15_1m
+  16. l_custom_16_1m
+  17. l_custom_17_1m
+  18. l_custom_18_1m
+  19. l_custom_19_1m
+  20. l_custom_20_1m
+  21. l_talib_1_1m
+  22. l_talib_2_1m
+  23. l_talib_3_1m
+  24. l_talib_4_1m
+  25. l_talib_5_1m
+  26. l_talib_6_1m
+  27. l_talib_7_1m
+  28. l_talib_8_1m
+  29. l_talib_9_1m
+  30. l_talib_10_1m
+  31. l_talib_11_1m
+  32. l_talib_12_1m
+  33. l_talib_13_1m
+  34. l_talib_14_1m
+  35. l_talib_15_1m
+  36. l_talib_16_1m
+  37. l_talib_17_1m
+  38. l_talib_18_1m
+  39. l_talib_19_1m
+  40. l_talib_20_1m
+  41. l_talib_21_1m
+  42. l_talib_22_1m
+  43. l_talib_23_1m
+  44. l_talib_24_1m
+  45. l_talib_25_1m
+  46. l_talib_26_1m
+  47. l_talib_27_1m
+  48. l_talib_28_1m
+  49. l_talib_29_1m
+  50. l_talib_30_1m
+  51. l_talib_31_1m
+  52. l_talib_32_1m
+  53. l_talib_33_1m
+  54. l_talib_34_1m
+  55. l_talib_35_1m
+  56. l_talib_36_1m
+  57. l_talib_37_1m
+  58. l_talib_38_1m
+  59. l_talib_39_1m
+  60. l_talib_40_1m
+  61. l_talib_41_1m
+  62. l_talib_42_1m
+  63. l_talib_43_1m
+  64. l_talib_44_1m
+  65. l_talib_45_1m
+  66. l_talib_46_1m
+  67. l_talib_47_1m
+  68. l_talib_48_1m
+  69. l_talib_49_1m
+  70. l_talib_50_1m
+  71. l_talib_51_1m
+  72. l_talib_52_1m
+  73. l_talib_53_1m
+  74. l_talib_54_1m
+  75. l_talib_55_1m
+  76. l_talib_56_1m
+  77. l_talib_57_1m
+  78. l_talib_58_1m
+  79. l_talib_59_1m
+  80. l_talib_60_1m
+
+================================================================================
+因子统计总结
+================================================================================
+总因子数: 735
+1m周期: 245
+5m周期: 245
+15m周期: 245
+
+按类型统计（全部3个周期）:
+  RSI: 45
+  EMA: 21
+  SMA: 15
+  MACD: 33
+  ATR: 18
+  布林带: 45
+  STOCH: 15
+  ADX: 12
+  PLUS_DI: 6
+  MINUS_DI: 6
+  CCI: 18
+  WILLR: 6
+  MFI: 3
+  ROC: 6
+  MOM: 3
+  OBV: 3
+  J类: 150
+  K类: 90
+  L类: 240
+
+文件已保存: /home/mingrui/cta-skill/cta-quant/5-templates/FACTOR_LIST_735.txt

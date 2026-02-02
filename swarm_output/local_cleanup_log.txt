@@ -1,0 +1,29 @@
+================================================================================
+本地文件清理日志
+================================================================================
+
+✅ 已删除: AGENT1_LAYER1_COLUMN_NAMES.csv (0.81 KB)
+❌ 删除失败: AGENT1_LAYER1_COLUMN_NAMES.csv - 'gbk' codec can't encode character '\u2705' in position 2: illegal multibyte sequence
+✅ 已删除: factors_last40_rows_v1.0.1_multiperiod_588cols.csv (132.97 KB)
+❌ 删除失败: factors_last40_rows_v1.0.1_multiperiod_588cols.csv - 'gbk' codec can't encode character '\u2705' in position 2: illegal multibyte sequence
+✅ 已删除: factors_last40_rows_v1.0.1_multiperiod_588cols_4decimal.csv (132.97 KB)
+❌ 删除失败: factors_last40_rows_v1.0.1_multiperiod_588cols_4decimal.csv - 'gbk' codec can't encode character '\u2705' in position 2: illegal multibyte sequence
+❌ 删除失败: factors_last40_rows_v1.0.2_optimized.csv - [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\Administrator\\.claude\\skills\\cta-quant\\5-templates\\numba-256cores\\factors_last40_rows_v1.0.2_optimized.csv'
+✅ 已删除: export_last40_multiperiod.py (2.49 KB)
+❌ 删除失败: export_last40_multiperiod.py - 'gbk' codec can't encode character '\u2705' in position 2: illegal multibyte sequence
+✅ 已删除: export_last40_multiperiod_v2.py (5.50 KB)
+❌ 删除失败: export_last40_multiperiod_v2.py - 'gbk' codec can't encode character '\u2705' in position 2: illegal multibyte sequence
+✅ 已删除: factors_numba_parallel.py.bak (24.06 KB)
+❌ 删除失败: factors_numba_parallel.py.bak - 'gbk' codec can't encode character '\u2705' in position 2: illegal multibyte sequence
+✅ 已删除: indicators_derived.py.bak (8.15 KB)
+❌ 删除失败: indicators_derived.py.bak - 'gbk' codec can't encode character '\u2705' in position 2: illegal multibyte sequence
+✅ 已删除: indicators_new.py.bak (7.83 KB)
+❌ 删除失败: indicators_new.py.bak - 'gbk' codec can't encode character '\u2705' in position 2: illegal multibyte sequence
+✅ 已删除: test_multiperiod_factors.py.bak (7.68 KB)
+❌ 删除失败: test_multiperiod_factors.py.bak - 'gbk' codec can't encode character '\u2705' in position 2: illegal multibyte sequence
+
+================================================================================
+删除统计:
+  成功: 9 个文件
+  失败: 10 个文件
+================================================================================

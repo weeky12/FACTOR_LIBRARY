@@ -1,0 +1,19 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.0.1, pluggy-1.6.0 -- C:\veighna_studio\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Administrator\.claude\skills\cta-quant\5-templates\numba-256cores
+plugins: anyio-4.9.0, asyncio-1.3.0, cov-7.0.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 9 items
+
+tests/test_operators.py::test_fix_duplicates_preserves_p0_constraint PASSED [ 11%]
+tests/test_operators.py::test_selection PASSED                           [ 22%]
+tests/test_operators.py::test_crossover_preserves_constraint PASSED      [ 33%]
+tests/test_operators.py::test_crossover_no_duplicate PASSED              [ 44%]
+tests/test_operators.py::test_mutation_preserves_constraint PASSED       [ 55%]
+tests/test_operators.py::test_mutation_no_duplicate PASSED               [ 66%]
+tests/test_operators.py::test_threshold_mutation PASSED                  [ 77%]
+tests/test_operators.py::test_elite_preserve PASSED                      [ 88%]
+tests/test_operators.py::test_full_ga_cycle PASSED                       [100%]
+
+============================== 9 passed in 0.58s ==============================

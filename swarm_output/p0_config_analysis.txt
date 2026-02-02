@@ -1,0 +1,49 @@
+================================================================================
+factor_config.json配置分析报告
+================================================================================
+
+【配置文件】
+  路径: C:\Users\Administrator\.claude\skills\cta-quant\5-templates\numba-256cores\factor_config.json
+  大小: 25.71 KB
+
+【顶层配置结构】
+  - metadata
+  - layer1_base_factors
+  - layer2_composite_factors
+  - layer3_combination_factors
+  - computation_order
+  - validation_rules
+  - extension_guide
+
+【Layer1基础因子】
+  因子数: 4
+  示例因子:
+    1. description
+    2. dependencies
+    3. computation_type
+    4. factors
+
+【Layer2复合因子】
+  因子数: 4
+  示例因子:
+    1. description
+    2. dependencies
+    3. computation_type
+    4. factors
+
+【Layer3组合因子】
+  ❌ 未找到layer3_combinations配置
+
+  当前配置项:
+    - metadata
+    - layer1_base_factors
+    - layer2_composite_factors
+    - layer3_combination_factors
+    - computation_order
+    - validation_rules
+    - extension_guide
+
+【其他P0相关配置】
+  ⚠️ 未找到P0或priority相关配置
+
+================================================================================

@@ -1,0 +1,53 @@
+{
+  "ga_optimization": {
+    "population_size": 10000,
+    "n_generations": 10,
+    "n_workers": 256,
+    "crossover_rate": 0.7,
+    "mutation_rate": 0.2,
+    "elite_ratio": 0.1,
+    "top_k_for_validation": 5,
+    "p0_factor_ratio": 0.6
+  },
+  "data_periods": {
+    "train_start": "2023-01-01",
+    "train_end": "2025-06-30",
+    "val_start": "2025-07-01",
+    "val_end": "2025-12-31"
+  },
+  "backtest_params": {
+    "symbol": "FG00",
+    "exchange": "CZCE",
+    "vt_symbol": "FG00.CZCE",
+    "interval": "1m",
+    "size": 20,
+    "pricetick": 1,
+    "rate": 0.0001,
+    "slippage": 1,
+    "capital": 10000
+  },
+  "strategy_params": {
+    "default_thresholds": {
+      "long_threshold": 0.5,
+      "short_threshold": -0.5,
+      "exit_long_threshold": 0.3,
+      "exit_short_threshold": -0.3
+    },
+    "fixed_size": 1,
+    "recalc_interval": 5,
+    "factor_window": 500
+  },
+  "factor_config": {
+    "total_factors": 684,
+    "combination_count": 20,
+    "multiperiod": true,
+    "periods": ["1m", "5m", "15m"],
+    "n_jobs": 8
+  },
+  "quick_test": {
+    "population_size": 1000,
+    "n_generations": 2,
+    "n_workers": 8,
+    "val_days": 10
+  }
+}
